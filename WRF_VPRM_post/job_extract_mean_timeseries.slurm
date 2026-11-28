@@ -45,7 +45,7 @@ cd "$WORK_DIR"
 # One tag per array task; both sim types. Full-year range -> the complete-day
 # filter selects exactly the 12 recomputed days (clear) / 12 cloudy days.
 # ------------------------------------------------------------------
-TAGS=(topt_p10 topt_p25 topt_p50 topt_p75 topt_p90)
+TAGS=(topt_p10rt topt_p25rt topt_p50 topt_p75rt topt_p90rt)
 tag="${TAGS[$SLURM_ARRAY_TASK_ID]}"
 start_date="2012-01-01 00:00:00"
 end_date="2012-12-31 00:00:00"

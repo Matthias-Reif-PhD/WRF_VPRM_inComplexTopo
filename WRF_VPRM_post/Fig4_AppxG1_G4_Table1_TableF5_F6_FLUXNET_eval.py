@@ -211,7 +211,7 @@ FS_TICK = 13  # -> ~6.6 pt printed
 FS_LEGEND = 14  # legend strip is wider, so it keeps ~7 pt
 
 # ---- Percentile / channel helpers (recompute-aware) ----
-ALPS_TAGS = ["topt_p10", "topt_p25", "topt_p50", "topt_p75", "topt_p90"]
+ALPS_TAGS = ["topt_p10rt", "topt_p25rt", "topt_p50", "topt_p75rt", "topt_p90rt"]  # pXXrt: PAR0/lambda re-fitted at each Topt percentile (build_member_param_csvs.py)
 MEDIAN_TAG = "topt_p50"
 PCTS = (10, 25, 50, 75, 90)
 

@@ -47,7 +47,7 @@ variable_groups = {
 # across these tags is drawn as nested bands (dark p25-p75, light p10-p90, p50
 # median line). DEFAULT (the default/reference, RC1's renamed "DF") has no percentile
 # recompute and stays a single online line.
-ALPS_TAGS = ["topt_p10", "topt_p25", "topt_p50", "topt_p75", "topt_p90"]
+ALPS_TAGS = ["topt_p10rt", "topt_p25rt", "topt_p50", "topt_p75rt", "topt_p90rt"]  # pXXrt: PAR0/lambda re-fitted at each Topt percentile (build_member_param_csvs.py)
 MEDIAN_TAG = "topt_p50"
 sim_suffixes = ["", "_cloudy"] if plot_cloudy_and_clear else [sim_type]
 

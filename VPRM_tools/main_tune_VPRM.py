@@ -1017,12 +1017,12 @@ def main():
             os.path.dirname(os.path.abspath(__file__)), "topt_percentiles.csv"
         )
         _pct_df = pd.read_csv(_pct_csv).set_index("PFT")
-        for _pft in ["ENF", "DBF", "GRA"]:
+        for _pft in ["ENF", "DBF", "MF", "GRA"]:  # MF (CH-Lae) re-fitted in round 3
             if _pft in _pct_df.index:
                 T_opt[_pft] = float(_pct_df.loc[_pft, _topt_pct])
         print(
             f"[Topt sensitivity] {_topt_pct}: ENF={T_opt['ENF']} "
-            f"DBF={T_opt['DBF']} GRA={T_opt['GRA']}"
+            f"DBF={T_opt['DBF']} MF={T_opt['MF']} GRA={T_opt['GRA']}"
         )
     if single_year and year_to_plot == 2012:
         print("Custom Topt for 2012 and chosen sites.")

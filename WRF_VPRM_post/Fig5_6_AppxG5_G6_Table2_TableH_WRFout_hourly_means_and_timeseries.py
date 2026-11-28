@@ -56,7 +56,7 @@ def fmt(v, nd=2):
 # ALPS is the offline recompute over a Topt percentile sweep; the spread across
 # these tags is drawn as nested bands (dark p25-p75, light p10-p90, p50 median
 # line). DEFAULT (RC1's renamed "DF") has no percentile recompute -> single line.
-ALPS_TAGS = ["topt_p10", "topt_p25", "topt_p50", "topt_p75", "topt_p90"]
+ALPS_TAGS = ["topt_p10rt", "topt_p25rt", "topt_p50", "topt_p75rt", "topt_p90rt"]  # pXXrt: PAR0/lambda re-fitted at each Topt percentile (build_member_param_csvs.py)
 MEDIAN_TAG = "topt_p50"
 PCTS = (10, 25, 50, 75, 90)
 
@@ -2175,7 +2175,7 @@ def write_par_members_table(alps_clear, alps_cloudy, ref_clear, ref_cloudy, outf
     pooled_members = [pd.concat([c, d]) for c, d in zip(alps_clear, alps_cloudy)]
     ref_pooled = pd.concat([ref_clear, ref_cloudy])
     p50_idx = ALPS_TAGS.index(MEDIAN_TAG)
-    tag_labels = [t.replace("topt_", "") for t in ALPS_TAGS]
+    tag_labels = [t.replace("topt_", "").replace("rt", "") for t in ALPS_TAGS]  # topt_p10rt -> p10
     rows = list(SEASONS) + [("24-day average", ALL_MONTHS)]
     with open(outfile, "w") as f:
         f.write(_par_members_header())

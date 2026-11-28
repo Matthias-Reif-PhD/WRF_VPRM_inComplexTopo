@@ -377,17 +377,19 @@ def _check_modis_8day_cadence():
 _check_modis_8day_cadence()
 
 # =====================================================================
-# Parameter-spread ensemble (p10-p90 of Topt, lambda, PAR0) for the band.
-# Central member (p50) reproduces the V24 result exactly; only ENF/DBF/GRA
+# Parameter-spread ensemble (the p10-p90 percentile sets) for the band.
+# Central member (p50) reproduces the V24 result exactly; only ENF/DBF/MF/GRA
 # are perturbed (the PFTs with a Topt ensemble).
 # =====================================================================
 EPS_VF = 1e-7
 MEMBER_TAGS = ["p10", "p25", "p50", "p75", "p90"]
 CENTRAL_IDX = 2
-SPREAD_PFTS = ["ENF", "DBF", "GRA"]
+# Band members = the percentile sets: Topt at pXX, PAR0/lambda re-fitted at that Topt
+# (param_percentiles_rt.csv, built by build_member_param_csvs.py), all four varied classes.
+SPREAD_PFTS = os.getenv("SPREAD_PFTS", "ENF,DBF,MF,GRA").split(",")
 
 _topt_perc = pd.read_csv(ROOT / "VPRM_tools" / "topt_percentiles.csv").set_index("PFT")
-_par_perc = pd.read_csv(ROOT / "VPRM_tools" / "param_percentiles.csv")
+_par_perc = pd.read_csv(ROOT / "VPRM_tools" / os.getenv("PARAM_PERCENTILES_CSV", "param_percentiles_rt.csv"))
 _perc_RAD0 = _par_perc[_par_perc.param == "RAD0"].set_index("PFT")
 _perc_lam = _par_perc[_par_perc.param == "lambd"].set_index("PFT")
 

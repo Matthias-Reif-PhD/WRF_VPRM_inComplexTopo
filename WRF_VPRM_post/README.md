@@ -16,9 +16,11 @@ seasonal decomposition.
    percentile member) read `wrfout` and write the CSV intermediates in `csv/`. Driven by
    the matching `job_extract_*.slurm`.
 2. **Recompute** (offline VPRM flux recalculation, no WRF re-run) — `recompute_vprm_fluxes.py`,
-   driven by `jobs/recompute_p{10,25,50,75,90}_{1,9,54}km.slurm` (one job per Topt-percentile
-   member per resolution) and `job_recompute_vprm_fluxes.slurm`; `build_member_param_csvs.py`
-   and `build_site_param_csv.py` build the parameter-set CSVs it reads (`vprm_params_*.csv`).
+   driven by `jobs/recompute_{p10rt,p25rt,p50,p75rt,p90rt}_{1,9,54}km[_cloudy].slurm` (one job
+   per percentile set per resolution, written by `submit_recompute_topt.sh`) and
+   `job_recompute_vprm_fluxes.slurm`; `build_member_param_csvs.py` (percentile sets: Topt at
+   pXX, PAR0/lambda re-fitted at that Topt) and `build_site_param_csv.py` build the
+   parameter-set CSVs it reads (`vprm_params_*.csv`).
 3. **Figures & tables** — the `Fig*.py` scripts below, each writing into `plots/`.
 4. **Ship** — `ship_tables.py` copies the generated `.tex` tables into `plots/plots_final/`
    (what the manuscript actually `\input`s) and re-verifies them there.

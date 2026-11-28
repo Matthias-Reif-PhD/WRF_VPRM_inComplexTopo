@@ -64,13 +64,13 @@ cd "$WORK_DIR"
 # Recompute offline VPRM fluxes (GPP/Reco/NEE) with a new parameter set.
 # Edit tag/params/dates/res as needed; one resolution per submission.
 # ------------------------------------------------------------------
-tag="topt_p10"
-params="vprm_params_topt_p10.csv"
+tag="topt_p25rt"
+params="vprm_params_topt_p25rt.csv"
 start_date="2012-01-01 00:00:00"
 end_date="2012-12-31 00:00:00"
-sim_typ=""                          # "" or "_cloudy" or "_parm_err"
+sim_typ="_cloudy"
 
-for res in 1km; do
+for res in 54km; do
   echo "=== recomputing VPRM fluxes for ${res}${sim_typ} (tag=${tag}) ==="
   params_path="$params"
   if [[ "$params_path" != /* ]]; then

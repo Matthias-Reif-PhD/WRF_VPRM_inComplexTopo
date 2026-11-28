@@ -292,7 +292,7 @@ def section4_envelope(refit):
     already printed in Table_member_deviations_2012_all.tex (Appendix F) bound
     every domain-averaged consequence -- no new recompute needed."""
     topt_pct = pd.read_csv(ROOT / "VPRM_tools/topt_percentiles.csv").set_index("PFT")
-    par_pct = pd.read_csv(ROOT / "VPRM_tools/param_percentiles.csv")
+    par_pct = pd.read_csv(ROOT / "VPRM_tools/param_percentiles_rt.csv")
     par_pct = par_pct[par_pct.PFT == "ENF"].set_index("param")
 
     envelopes = {
@@ -309,7 +309,8 @@ def section4_envelope(refit):
             "without IT-Lav": round(val, 3),
             "ensemble p10": round(lo, 3),
             "ensemble p90": round(hi, 3),
-            "inside p10-p90": "yes" if lo <= val <= hi else "NO",
+            # re-fitted sets: PAR0 falls from p10 to p90, so order the bounds
+            "inside p10-p90": "yes" if min(lo, hi) <= val <= max(lo, hi) else "NO",
         })
     return pd.DataFrame(rows)
 

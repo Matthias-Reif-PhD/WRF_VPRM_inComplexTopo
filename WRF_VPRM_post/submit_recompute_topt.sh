@@ -2,7 +2,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$HERE/jobs"
-MEMBERS=(p10 p25 p50 p75 p90)
+MEMBERS=(p10rt p25rt p50 p75rt p90rt)   # pXXrt: re-fitted sets, p50 = ALPS (build_member_param_csvs.py)
 RESOLUTIONS=(1km 9km 54km)
 START="2012-01-01 00:00:00"
 END="2012-12-31 00:00:00"

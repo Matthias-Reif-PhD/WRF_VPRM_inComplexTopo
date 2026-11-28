@@ -59,7 +59,7 @@ cd "$WORK_DIR"
 # Recompute offline VPRM fluxes for the CLOUDY days, one tag per array task.
 # The full-day filter selects the 12 complete cloudy days automatically.
 # ------------------------------------------------------------------
-TAGS=(topt_p10 topt_p25 topt_p50 topt_p75 topt_p90)
+TAGS=(topt_p10rt topt_p25rt topt_p50 topt_p75rt topt_p90rt)
 tag="${TAGS[$SLURM_ARRAY_TASK_ID]}"
 params_path="$WORK_DIR/vprm_params_${tag}.csv"
 start_date="2012-01-01 00:00:00"

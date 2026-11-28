@@ -1,11 +1,11 @@
 #!/bin/bash
 # ------------------------------------------------------------------
-# Topt-sensitivity tuning sweep (GMD revision, RC1/RC2 request).
-# Re-tune the GPP params (PAR0, lambda) for the ENF/DBF/GRA sites at each Topt
-# percentile member. p50 == V24 central (already tuned as diff_evo_V24_SW_05) ->
-# only p10/p25/p75/p90 here. The per-member Topt comes from topt_percentiles.csv
-# via the _pXX tag in opt_method (handled in main_tune_VPRM.py). alpha/beta are
-# Topt-independent, so only GPP params differ between members.
+# Percentile sets, step 1 of 2: re-fit the GPP params (PAR0, lambda) per site-year
+# for the ENF/DBF/GRA sites with Topt fixed at each percentile p10/p25/p75/p90 of
+# topt_percentiles.csv (the _pXX tag in opt_method, handled in main_tune_VPRM.py).
+# p50 == ALPS (V24 central, diff_evo_V24_SW_05). alpha/beta are fitted as for ALPS
+# but the sets keep the ALPS values. MF (CH-Lae): submit_jobs_topt_sensitivity_MF.sh.
+# Step 2: WRF_VPRM_post/build_member_param_csvs.py (class medians -> pXXrt sets).
 # ------------------------------------------------------------------
 ENV_FILE="$(dirname "$(pwd)")/.env"
 [ -f "$ENV_FILE" ] || { echo "ERROR: .env not found at $ENV_FILE" >&2; exit 1; }

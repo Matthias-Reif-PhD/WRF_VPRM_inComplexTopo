@@ -71,19 +71,26 @@ Main optimization script that:
 
 The GPP-based $T_\text{opt}$ per-site-year fits (`WRF_VPRM_post/Fig3a_Topt_perSiteYear_fit.py`
 and `Fig3b_AppxG10_G11_Topt_tuneParam.py`, run after `main_tune_VPRM.py`) produce raw
-per-site-year dumps; these two scripts turn them into the 5-member (p10/p25/p50/p75/p90)
-percentile ensemble used throughout the paper's uncertainty bands:
+per-site-year dumps, from which the 5-member (p10/p25/p50/p75/p90) percentile ensemble
+used throughout the paper's uncertainty bands is built:
 
-- `derive_topt_members.py`: builds `topt_percentiles.csv` (per-PFT $T_\text{opt}$ percentiles,
-  from `topt_raw_persiteyear.csv`)
-- `derive_param_members.py`: builds `param_percentiles.csv` (per-PFT PAR0/lambda percentiles,
-  from `params_raw_persiteyear.csv`), re-tuned against each $T_\text{opt}$ member
-- `submit_jobs_topt_sensitivity.sh`: submits the per-percentile re-tuning jobs these two
-  scripts' inputs are built from
+- `derive_topt_members.py`: builds `topt_percentiles.csv` (per-PFT $T_\text{opt}$ percentiles
+  of the per-site means, from `topt_raw_persiteyear.csv`; p50 pinned to the ALPS value)
+- `submit_jobs_topt_sensitivity.sh` (ENF/DBF/GRA sites) and `submit_jobs_topt_sensitivity_MF.sh`
+  (CH-Lae): re-fit PAR0 and lambda per site-year with $T_\text{opt}$ fixed at each percentile
+  p10/p25/p75/p90 (`opt_method = diff_evo_V24_SW_05_pXX`; alpha/beta as for ALPS)
+- `WRF_VPRM_post/build_member_param_csvs.py`: takes the class medians of those re-fits (after
+  the R²(NEE) > 0 screening, as for ALPS) and writes the parameter sets
+  `WRF_VPRM_post/vprm_params_topt_p50.csv` (ALPS) and `vprm_params_topt_p{10,25,75,90}rt.csv`,
+  plus `param_percentiles_rt.csv` (PAR0/lambda per percentile, read by Fig. 11)
 
-Both output CSVs are then consumed by `WRF_VPRM_post/build_member_param_csvs.py` to build
-the 5 full VPRM parameter sets, and by `WRF_VPRM_post/recompute_vprm_fluxes.py` to recompute
-fluxes for each member offline (no WRF re-run).
+`WRF_VPRM_post/recompute_vprm_fluxes.py` recomputes the fluxes for each set offline (tags
+`topt_p50`, `topt_pXXrt`; no WRF re-run), and `WRF_VPRM_post/wrfp_percentile_blocks.py`
+writes/checks the same sets in the WRF-P online channels 9–13.
+
+Up to release v0.4 PAR0/lambda of the p10–p90 sets were not re-fitted but taken at the same
+percentile of the per-site means of the central fit (`derive_param_members.py` →
+`param_percentiles.csv` → `vprm_params_topt_pXX.csv`, removed after v0.4).
 
 
 
