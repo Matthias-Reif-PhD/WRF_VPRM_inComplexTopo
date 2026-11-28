@@ -797,7 +797,7 @@ for CO2_parametrization in ["old"]:  # "migli","old","new"
             ]
             labels_plot = {
                 "Topt": r"T$_\text{opt}$ [°C]",
-                "RAD0": r"RAD$_0$",
+                "RAD0": r"PAR$_0$",
                 "lambd": r"$\lambda$",
                 "alpha1": r"$\alpha_1$",
                 "alpha2": r"$\alpha_2$",
@@ -817,7 +817,8 @@ for CO2_parametrization in ["old"]:  # "migli","old","new"
                 "beta",
             ]
             labels_plot = {
-                "RAD0": r"RAD$_0$ $[\mu \text{mol m}^{\text{-2}} \text{s}^{-1}]$",
+                # referee round 3: the half-saturation value is called PAR0 in the text
+                "RAD0": r"PAR$_0$ $[\mu \text{mol m}^{\text{-2}} \text{s}^{-1}]$",
                 "lambd": r"$\lambda$ [-]",
                 "alpha": r"$\alpha$ $[\frac{\mu \text{mol m}^{\text{-2}} \text{s}^{-1}}{K}]$",
                 "beta": r"$\beta$ $[\mu \text{mol m}^{\text{-2}} \text{s}^{-1}]$",

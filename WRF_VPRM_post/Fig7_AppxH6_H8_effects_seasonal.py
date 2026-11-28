@@ -166,10 +166,11 @@ C = {"p25": "#A5D6A7", "p75": "#A5D6A7", "par": "#2E7D32",
 H = {"p25": "//////", "p75": r"\\\\\\", "par": "", "r9": "", "r9d": "",
      "r54": "", "r54d": ""}
 E = {"p25": "#2E7D32", "p75": "#2E7D32"}
-# every bar is referenced to ALPS, so the ones that are not the DEFAULT counterpart say so
-LBL = {"p25": r"$\Delta_{\mathrm{par}}^{p25}$, ALPS",
-       "p75": r"$\Delta_{\mathrm{par}}^{p75}$, ALPS",
-       "par": r"$\Delta_{\mathrm{par}}$, ALPS",
+# Referee round 3: the parameter effects are labelled by the difference they stand
+# for (Eq. 2, ALPS is always the subtrahend), the resolution effects by their run.
+LBL = {"p25": r"$\Delta_{\mathrm{par}}^{p25}$ = p25 $-$ ALPS",
+       "p75": r"$\Delta_{\mathrm{par}}^{p75}$ = p75 $-$ ALPS",
+       "par": r"$\Delta_{\mathrm{par}}$ = DEFAULT $-$ ALPS",
        "r9": r"$\Delta_{\mathrm{res}}$ 9 km, ALPS",
        "r9d": r"$\Delta_{\mathrm{res}}$ 9 km, DEFAULT",
        "r54": r"$\Delta_{\mathrm{res}}$ 54 km, ALPS",
