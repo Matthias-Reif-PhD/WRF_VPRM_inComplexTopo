@@ -8,7 +8,7 @@
 #SBATCH --output=logs_V25/V25DTm_extract_%A_%a.out
 # Round 3: domain means and FLUXNET site series for the V25 percentile members, both regimes.
 set -euo pipefail
-REPO="$HOME/Github/WRF_VPRM_inComplexTopo"
+REPO="${REPO:-$(cd "${SLURM_SUBMIT_DIR:-$PWD}/.." && pwd)}"  # submit from WRF_VPRM_post/ (or set REPO=...)
 WORK_DIR="$REPO/WRF_VPRM_post"
 cd "$WORK_DIR"
 set -a; source "$REPO/.env"; set +a

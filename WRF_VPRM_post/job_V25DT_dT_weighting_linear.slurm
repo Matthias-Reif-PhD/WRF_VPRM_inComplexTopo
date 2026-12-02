@@ -6,7 +6,7 @@
 #SBATCH --time=00:30:00
 #SBATCH --array=0-1
 set -euo pipefail
-REPO="$HOME/Github/WRF_VPRM_inComplexTopo"
+REPO="${REPO:-$(cd "${SLURM_SUBMIT_DIR:-$PWD}/.." && pwd)}"  # submit from WRF_VPRM_post/ (or set REPO=...)
 cd "$REPO/WRF_VPRM_post"
 set -a; source "$REPO/.env"; set +a
 module purge

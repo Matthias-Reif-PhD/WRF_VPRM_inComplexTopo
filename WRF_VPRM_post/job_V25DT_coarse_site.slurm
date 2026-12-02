@@ -7,7 +7,7 @@
 #SBATCH --output=logs_V25/V25DT_coarse_site_%j.out
 # Round 3: 9 km / 54 km tower series of ALPS V25 (coarse evaluation, EVAL_RES), both regimes.
 set -euo pipefail
-REPO="$HOME/Github/WRF_VPRM_inComplexTopo"
+REPO="${REPO:-$(cd "${SLURM_SUBMIT_DIR:-$PWD}/.." && pwd)}"  # submit from WRF_VPRM_post/ (or set REPO=...)
 cd "$REPO/WRF_VPRM_post"
 set -a; source "$REPO/.env"; set +a
 module purge

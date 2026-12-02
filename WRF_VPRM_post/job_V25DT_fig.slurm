@@ -9,7 +9,7 @@
 # (a new folder; plots/ and plots_r3/ are left untouched).
 #   sbatch --job-name=<name> --export=ALL,FIG_SCRIPT=<script.py>,FIG_ENV="VAR=val VAR2=val" job_V25_fig.slurm
 set -euo pipefail
-REPO="$HOME/Github/WRF_VPRM_inComplexTopo"
+REPO="${REPO:-$(cd "${SLURM_SUBMIT_DIR:-$PWD}/.." && pwd)}"  # submit from WRF_VPRM_post/ (or set REPO=...)
 cd "$REPO/WRF_VPRM_post"
 set -a; source "$REPO/.env"; set +a
 export OUTFOLDER="$REPO/WRF_VPRM_post/plots_V25_DT/"

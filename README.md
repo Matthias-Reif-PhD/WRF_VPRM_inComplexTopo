@@ -46,7 +46,7 @@ The paper uses calibration **V25_DT**. The parameter tables are `WRF_VPRM_post/v
    - T_opt percentiles of the per-site means: `derive_topt_members_V25.py` writes `topt_percentiles_V25.csv`.
    - Members (`XX` = 10, 25, 75, 90): `bash submit_jobs_tune_VPRM_weighting.sh diff_evo_V25_DT_pXX --partitioning DT --weighting inverse_norm --seed 42`. PAR0 and λ are re-fitted with T_opt fixed at each percentile.
    - SITE: the same script with `diff_evo_V25_DT_SITE -y` and `FOLDERS=` set to the five d03 sites.
-2. **Fluxes** (`WRF_VPRM_post/`, Slurm jobs in this order). Each job recomputes GPP, R_eco and NEE offline from the archived WRF fields and extracts domain means and tower series.
+2. **Fluxes** (`WRF_VPRM_post/`, Slurm jobs in this order; submit every `job_*.slurm` from `WRF_VPRM_post/`, which is how they find the repository, or set `REPO=`). Each job recomputes GPP, R_eco and NEE offline from the archived WRF fields and extracts domain means and tower series.
    - Central calibration: `job_V25DT_build.slurm`, `job_V25DT_recompute.slurm`, `job_V25DT_extract.slurm`.
    - Members: `job_V25DT_members.slurm`, `job_V25DT_members_recompute.slurm`, `job_V25DT_members_extract.slurm`.
    - Remaining jobs: `job_V25DT_dPdT.slurm`, `job_V25DT_coarse_site.slurm` and `job_V25DT_dT_weighting_linear.slurm`.

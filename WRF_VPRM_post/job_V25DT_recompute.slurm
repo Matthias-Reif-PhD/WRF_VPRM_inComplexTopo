@@ -8,7 +8,7 @@
 #SBATCH --output=logs_V25/V25DT_recompute_%A_%a.out
 # Round 3, NT vs DT: offline fluxes of V25_DT, 3 res x 2 regimes.
 set -euo pipefail
-REPO="$HOME/Github/WRF_VPRM_inComplexTopo"
+REPO="${REPO:-$(cd "${SLURM_SUBMIT_DIR:-$PWD}/.." && pwd)}"  # submit from WRF_VPRM_post/ (or set REPO=...)
 WORK_DIR="$REPO/WRF_VPRM_post"
 cd "$WORK_DIR"
 set -a; source "$REPO/.env"; set +a
