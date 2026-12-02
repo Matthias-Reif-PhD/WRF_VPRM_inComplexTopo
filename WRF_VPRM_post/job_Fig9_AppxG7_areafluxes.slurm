@@ -29,6 +29,11 @@ if [ -z "$ENV_FILE" ] || [ ! -f "$ENV_FILE" ]; then
 fi
 
 set -a; source "$ENV_FILE"; set +a
+# Calibration of the parameter table (vprm_params_<CALIB>.csv).
+# The script itself falls back to V25 (rejected NT variant), so set the paper calibration here;
+# override with sbatch --export=ALL,VPRM_CALIB=<tag>.
+export VPRM_CALIB="${VPRM_CALIB:-V25_DT}"
+echo "VPRM_CALIB=$VPRM_CALIB"
 
 module purge
 module load $CONDA_MODULE

@@ -30,7 +30,7 @@ OUTFOLDER = os.getenv("OUTFOLDER")
 sys.path.insert(0, str(Path(__file__).parent))
 from recompute_vprm_fluxes import load_params, compute_fluxes, _load_vprm_input  # noqa: E402
 
-params = load_params(str(Path(__file__).parent / "vprm_params_newGPP_V24.csv"))
+params = load_params(str(Path(__file__).parent / f"vprm_params_{os.getenv('VPRM_CALIB', 'V25')}.csv"))
 
 # use non-interactive backend for headless environments
 matplotlib.use("Agg")

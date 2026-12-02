@@ -80,9 +80,13 @@ def main():
     ap.add_argument("--max", type=int, default=0, help="test: process only the first N files")
     ap.add_argument("--method", default="nearest", choices=["nearest", "linear"],
                     help="mapping of the coarse fields; 'linear' as in extract_wrf_domains_mean_timeseries_ensemble.py")
+    ap.add_argument("--alps-params", default="vprm_params_topt_p50.csv",
+                    help="ALPS parameter table (default: published V24 central); e.g. vprm_params_V25.csv")
+    ap.add_argument("--out-suffix", default="", help="appended to the output name, e.g. _V25")
     args = ap.parse_args()
     sim = args.type
-    P = {"ALPS": load_params(HERE / "vprm_params_topt_p50.csv"),
+    print("ALPS parameters:", args.alps_params)
+    P = {"ALPS": load_params(HERE / args.alps_params),
          "DEF": load_params(HERE / "vprm_params_default.csv")}
     paths = {r: f"{SCRATCH_PATH}/DATA/WRFOUT/WRFOUT_ALPS_{r}{sim}" for r in ("1km", "9km", "54km")}
 
@@ -184,7 +188,9 @@ def main():
         for s in P:
             df[f"dRECO_LC_{s}_{res}"] = df[f"dRECO_{s}_{res}"] - df[f"dRECO_T_{s}_{res}"]
             df[f"dGPP_rest_{s}_{res}"] = df[f"dGPP_{s}_{res}"] - df[f"dGPP_T_{s}_{res}"] - df[f"dGPP_S_{s}_{res}"]
-    out = os.path.join(CSVFOLDER, f"diag_round3_dT_weighting{sim}{'_linear' if args.method == 'linear' else ''}{'_test' if args.max else ''}.csv")
+    out = os.path.join(CSVFOLDER, f"diag_round3_dT_weighting{sim}{'_linear' if args.method == 'linear' else ''}{'_test' if args.max else ''}{args.out_suffix}.csv")
+    if os.path.exists(out) and args.out_suffix:
+        raise SystemExit(f"{out} exists -- not overwriting")
     df.to_csv(out)
     print("written", out)
 

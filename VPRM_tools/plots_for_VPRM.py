@@ -188,6 +188,9 @@ def save_opt_fluxes_legend(outfile, font_size=16):
     written once to their own PDF for placement under the figure, instead of
     repeating three near-identical legends on top of the data.
     """
+    import os
+    if os.path.exists(outfile):  # fixed content; do not rewrite it for every site-year/run
+        return
     handles = [
         Line2D([0], [0], linestyle="", marker="o", markersize=8, color="blue",
                label="FLUXNET"),

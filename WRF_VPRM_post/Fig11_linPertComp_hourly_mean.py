@@ -314,7 +314,7 @@ date_str_min = start_date.split(" ")[0]
 date_str_max = end_date.split(" ")[0]
 
 # Load GPP-based ALPS parameters once (replaces hardcoded NEE-based dicts)
-_vprm_csv = pd.read_csv(Path(__file__).parent / "vprm_params_newGPP_V24.csv", comment="#")
+_vprm_csv = pd.read_csv(Path(__file__).parent / f"vprm_params_{os.getenv('VPRM_CALIB', 'V25')}.csv", comment="#")
 RAD0_of_PFT   = dict(zip(_vprm_csv["pft"], _vprm_csv["par0"]))
 lambda_of_PFT = dict(zip(_vprm_csv["pft"], _vprm_csv["lambda"]))
 Tvar_of_PFT   = {r["pft"]: (r["t_opt"], r["t_min"], r["t_max"])
@@ -378,7 +378,7 @@ _check_modis_8day_cadence()
 
 # =====================================================================
 # Parameter-spread ensemble (the p10-p90 percentile sets) for the band.
-# Central member (p50) reproduces the V24 result exactly; only ENF/DBF/MF/GRA
+# Central member (p50) reproduces the V25 result exactly; only ENF/DBF/MF/GRA
 # are perturbed (the PFTs with a Topt ensemble).
 # =====================================================================
 EPS_VF = 1e-7
@@ -388,8 +388,8 @@ CENTRAL_IDX = 2
 # (param_percentiles_rt.csv, built by build_member_param_csvs.py), all four varied classes.
 SPREAD_PFTS = os.getenv("SPREAD_PFTS", "ENF,DBF,MF,GRA").split(",")
 
-_topt_perc = pd.read_csv(ROOT / "VPRM_tools" / "topt_percentiles.csv").set_index("PFT")
-_par_perc = pd.read_csv(ROOT / "VPRM_tools" / os.getenv("PARAM_PERCENTILES_CSV", "param_percentiles_rt.csv"))
+_topt_perc = pd.read_csv(ROOT / "VPRM_tools" / "topt_percentiles_V25.csv").set_index("PFT")
+_par_perc = pd.read_csv(ROOT / "VPRM_tools" / os.getenv("PARAM_PERCENTILES_CSV", f"param_percentiles_{os.getenv('VPRM_CALIB', 'V25')}.csv"))
 _perc_RAD0 = _par_perc[_par_perc.param == "RAD0"].set_index("PFT")
 _perc_lam = _par_perc[_par_perc.param == "lambd"].set_index("PFT")
 

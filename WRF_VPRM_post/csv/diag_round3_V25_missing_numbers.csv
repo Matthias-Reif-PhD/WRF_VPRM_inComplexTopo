@@ -1,0 +1,173 @@
+item,quantity,version,value
+1,clear night Delta_res NEE 9km,V24,-0.3526773891825353
+1,clear day Delta_res NEE 9km,V24,0.1410040514480925
+1,clear night Delta_res NEE 54km,V24,-0.36265001784727147
+1,clear day Delta_res NEE 54km,V24,0.3238471856815016
+1,clear night Delta_res NEE 9km,V25,-0.3391367880486061
+1,clear day Delta_res NEE 9km,V25,0.1465245236495397
+1,clear night Delta_res NEE 54km,V25,-0.33924187804488115
+1,clear day Delta_res NEE 54km,V25,0.3173971047521808
+1,clear night Delta_res NEE 9km,DEFAULT,-0.23561049042634402
+1,clear day Delta_res NEE 9km,DEFAULT,0.11943096584067203
+1,clear night Delta_res NEE 54km,DEFAULT,-0.25300099282170435
+1,clear day Delta_res NEE 54km,DEFAULT,0.22846759694928848
+1,cloudy night Delta_res NEE 9km,V24,-0.1204422293816109
+1,cloudy day Delta_res NEE 9km,V24,0.28230383095216727
+1,cloudy night Delta_res NEE 54km,V24,-0.09868998024189618
+1,cloudy day Delta_res NEE 54km,V24,0.9253889258646216
+1,cloudy night Delta_res NEE 9km,V25,-0.10620024689484335
+1,cloudy day Delta_res NEE 9km,V25,0.2968793501833159
+1,cloudy night Delta_res NEE 54km,V25,-0.07964652897684152
+1,cloudy day Delta_res NEE 54km,V25,0.9553505267760629
+1,cloudy night Delta_res NEE 9km,DEFAULT,-0.08529087165644778
+1,cloudy day Delta_res NEE 9km,DEFAULT,0.19131446001242555
+1,cloudy night Delta_res NEE 54km,DEFAULT,-0.09174360713090601
+1,cloudy day Delta_res NEE 54km,DEFAULT,0.6306902227815211
+2,clear daytime mean dGPP_T 9km,V24,-0.28932736844751
+2,clear daytime mean dGPP_S 9km,V24,-0.0926588076426293
+2,clear daytime mean dGPP_total 9km,V24,-0.2859400108877699
+2,clear dRECO_T share of dRECO_total 9km [%],V24,96.43127218017732
+2,clear vegetation-weighted dT 09-13 UTC 9km [K],V24,-0.46635009019700646
+2,clear daytime mean dGPP_T 54km,V24,-0.30771876861691627
+2,clear daytime mean dGPP_S 54km,V24,-0.18026226603635961
+2,clear daytime mean dGPP_total 54km,V24,-0.5086263004169989
+2,clear dRECO_T share of dRECO_total 54km [%],V24,90.5698807292778
+2,clear vegetation-weighted dT 09-13 UTC 54km [K],V24,-0.5168806514302172
+2,clear daytime mean dGPP_T 9km,V25,-0.2930806504437129
+2,clear daytime mean dGPP_S 9km,V25,-0.09846576019306047
+2,clear daytime mean dGPP_total 9km,V25,-0.28852165542321073
+2,clear dRECO_T share of dRECO_total 9km [%],V25,98.24568459218922
+2,clear vegetation-weighted dT 09-13 UTC 9km [K],V25,-0.46635009019700646
+2,clear daytime mean dGPP_T 54km,V25,-0.3113157897589107
+2,clear daytime mean dGPP_S 54km,V25,-0.19013077118132243
+2,clear daytime mean dGPP_total 54km,V25,-0.4919571245745535
+2,clear dRECO_T share of dRECO_total 54km [%],V25,94.47357416172211
+2,clear vegetation-weighted dT 09-13 UTC 54km [K],V25,-0.5168806514302172
+2,cloudy daytime mean dGPP_T 9km,V24,-0.29080613378891346
+2,cloudy daytime mean dGPP_S 9km,V24,-0.1361189747482264
+2,cloudy daytime mean dGPP_total 9km,V24,-0.3647816159023457
+2,cloudy dRECO_T share of dRECO_total 9km [%],V24,92.26294504749072
+2,cloudy vegetation-weighted dT 09-13 UTC 9km [K],V24,-0.23385964795183123
+2,cloudy daytime mean dGPP_T 54km,V24,-0.44505035044849445
+2,cloudy daytime mean dGPP_S 54km,V24,-0.5546159398953913
+2,cloudy daytime mean dGPP_total 54km,V24,-1.0527005749887193
+2,cloudy dRECO_T share of dRECO_total 54km [%],V24,78.97381715370825
+2,cloudy vegetation-weighted dT 09-13 UTC 54km [K],V24,-0.33735884228363017
+2,cloudy daytime mean dGPP_T 9km,V25,-0.29781400094479726
+2,cloudy daytime mean dGPP_S 9km,V25,-0.1446841546099066
+2,cloudy daytime mean dGPP_total 9km,V25,-0.3742487962617241
+2,cloudy dRECO_T share of dRECO_total 9km [%],V25,94.98603358161715
+2,cloudy vegetation-weighted dT 09-13 UTC 9km [K],V25,-0.23385964795183123
+2,cloudy daytime mean dGPP_T 54km,V25,-0.4553655760328067
+2,cloudy daytime mean dGPP_S 54km,V25,-0.5866298434552549
+2,cloudy daytime mean dGPP_total 54km,V25,-1.071607384595807
+2,cloudy dRECO_T share of dRECO_total 54km [%],V25,86.84876170994195
+2,cloudy vegetation-weighted dT 09-13 UTC 54km [K],V25,-0.33735884228363017
+3,first-order temperature share of Delta_res GPP (T2m >= 5 C) 9km [%],V24,41.66802777160162
+3,first-order temperature share of Delta_res GPP (T2m >= 5 C) 54km [%],V24,33.399158102143765
+3,"first-order temperature share of Delta_res GPP (T2m >= 5 C), mean of 9/54 km [%]",V24,37.533592936872694
+3,first-order temperature share of Delta_res R_eco 9km [%],V24,103.38075884026624
+3,first-order temperature share of Delta_res R_eco 54km [%],V24,92.4679524514279
+3,"first-order temperature share of Delta_res R_eco, mean of 9/54 km [%]",V24,97.92435564584707
+3,first-order temperature share of Delta_res GPP (T2m >= 5 C) 9km [%],V25,41.472073186065565
+3,first-order temperature share of Delta_res GPP (T2m >= 5 C) 54km [%],V25,33.49717868484129
+3,"first-order temperature share of Delta_res GPP (T2m >= 5 C), mean of 9/54 km [%]",V25,37.48462593545342
+3,first-order temperature share of Delta_res R_eco 9km [%],V25,108.98181216394346
+3,first-order temperature share of Delta_res R_eco 54km [%],V25,100.16984680228344
+3,"first-order temperature share of Delta_res R_eco, mean of 9/54 km [%]",V25,104.57582948311345
+3,first-order temperature share of Delta_res GPP (T2m >= 5 C) 9km [%],DEFAULT,46.348408713628494
+3,first-order temperature share of Delta_res GPP (T2m >= 5 C) 54km [%],DEFAULT,37.72323475564163
+3,"first-order temperature share of Delta_res GPP (T2m >= 5 C), mean of 9/54 km [%]",DEFAULT,42.035821734635064
+3,first-order temperature share of Delta_res R_eco 9km [%],DEFAULT,106.0590395533637
+3,first-order temperature share of Delta_res R_eco 54km [%],DEFAULT,88.88891556919046
+3,"first-order temperature share of Delta_res R_eco, mean of 9/54 km [%]",DEFAULT,97.47397756127708
+3,Y_T share of summed |contributions| 9km (all) [%],V24,57.69110733268131
+3,Y_RAD share of summed |contributions| 9km (all) [%],V24,15.099961118332864
+3,Y_T share of net Delta_res GPP 9km (all) [%],V24,90.67291700688962
+3,Delta_res GPP from components 9km (all),V24,-0.15994043497237048
+3,Y_T share of summed |contributions| 9km (T2m>=5C) [%],V24,55.308414414374674
+3,Y_RAD share of summed |contributions| 9km (T2m>=5C) [%],V24,7.896215660463204
+3,Y_T share of net Delta_res GPP 9km (T2m>=5C) [%],V24,99.08661374872432
+3,Delta_res GPP from components 9km (T2m>=5C),V24,-0.3737969136361249
+3,Y_T share of summed |contributions| 54km (all) [%],V24,54.44804532126685
+3,Y_RAD share of summed |contributions| 54km (all) [%],V24,26.66068011325999
+3,Y_T share of net Delta_res GPP 54km (all) [%],V24,66.62597812561074
+3,Delta_res GPP from components 54km (all),V24,-0.4124759782603677
+3,Y_T share of summed |contributions| 54km (T2m>=5C) [%],V24,53.10744849869828
+3,Y_RAD share of summed |contributions| 54km (T2m>=5C) [%],V24,11.168156992269695
+3,Y_T share of net Delta_res GPP 54km (T2m>=5C) [%],V24,84.46996999280002
+3,Delta_res GPP from components 54km (T2m>=5C),V24,-0.8539406925258082
+3,Y_T share of summed |contributions| 9km (all) [%],V25,54.28782174803947
+3,Y_RAD share of summed |contributions| 9km (all) [%],V25,17.108649425971368
+3,Y_T share of net Delta_res GPP 9km (all) [%],V25,91.32850834193002
+3,Delta_res GPP from components 9km (all),V25,-0.16320231073723665
+3,Y_T share of summed |contributions| 9km (T2m>=5C) [%],V25,52.67155380532195
+3,Y_RAD share of summed |contributions| 9km (T2m>=5C) [%],V25,9.50661133534622
+3,Y_T share of net Delta_res GPP 9km (T2m>=5C) [%],V25,99.90673703298505
+3,Delta_res GPP from components 9km (T2m>=5C),V25,-0.3805105686213366
+3,Y_T share of summed |contributions| 54km (all) [%],V25,50.46080098674928
+3,Y_RAD share of summed |contributions| 54km (all) [%],V25,28.192265732698107
+3,Y_T share of net Delta_res GPP 54km (all) [%],V25,67.66186390712261
+3,Delta_res GPP from components 54km (all),V25,-0.41704742364733827
+3,Y_T share of summed |contributions| 54km (T2m>=5C) [%],V25,49.35557769934142
+3,Y_RAD share of summed |contributions| 54km (T2m>=5C) [%],V25,12.15061661130436
+3,Y_T share of net Delta_res GPP 54km (T2m>=5C) [%],V25,85.62209375034558
+3,Delta_res GPP from components 54km (T2m>=5C),V25,-0.864199134530642
+4,tower ALPS GPP MB min,V24,0.9872082583532984
+4,tower ALPS GPP MB max,V24,2.2279454407288197
+4,tower ALPS R_eco MB: number of sites > 0,V24,3.0
+4,tower ALPS NEE MB: number of sites > 0 (no overestimated uptake),V24,1.0
+4,tower ALPS GPP MB min,V25,1.0543704278685764
+4,tower ALPS GPP MB max,V25,2.648432928612153
+4,tower ALPS R_eco MB: number of sites > 0,V25,1.0
+4,tower ALPS NEE MB: number of sites > 0 (no overestimated uptake),V25,1.0
+4,"DJF Delta_res NEE 54 km, ALPS central",V24,-0.12557007360473915
+4,"DJF member Delta_par NEE 1 km, min over p10..p90",V24,-0.023404970954844617
+4,"DJF member Delta_par NEE 1 km, max over p10..p90",V24,0.018935512842909175
+4,DJF member Delta_par NEE 1 km changes sign (p10 vs p90),V24,1.0
+4,DJF Delta_par R_eco 1 km (DEFAULT - ALPS),V24,-0.6029475576117485
+4,"MAM Delta_res NEE 54 km, ALPS central",V24,0.2472586859259453
+4,"MAM member Delta_par NEE 1 km, min over p10..p90",V24,-0.2737165343440008
+4,"MAM member Delta_par NEE 1 km, max over p10..p90",V24,0.22405780103306627
+4,MAM member Delta_par NEE 1 km changes sign (p10 vs p90),V24,1.0
+4,MAM Delta_par R_eco 1 km (DEFAULT - ALPS),V24,-0.9250933701920486
+4,"JJA Delta_res NEE 54 km, ALPS central",V24,0.7078658980626216
+4,"JJA member Delta_par NEE 1 km, min over p10..p90",V24,-0.11325045362011465
+4,"JJA member Delta_par NEE 1 km, max over p10..p90",V24,0.046378460040108926
+4,JJA member Delta_par NEE 1 km changes sign (p10 vs p90),V24,1.0
+4,JJA Delta_par R_eco 1 km (DEFAULT - ALPS),V24,-1.5694822279180642
+4,"SON Delta_res NEE 54 km, ALPS central",V24,-0.01313305371298723
+4,"SON member Delta_par NEE 1 km, min over p10..p90",V24,-0.17180109510405184
+4,"SON member Delta_par NEE 1 km, max over p10..p90",V24,0.15130554108570027
+4,SON member Delta_par NEE 1 km changes sign (p10 vs p90),V24,1.0
+4,SON Delta_par R_eco 1 km (DEFAULT - ALPS),V24,-1.1203328430360935
+4,"24d Delta_res NEE 54 km, ALPS central",V24,0.2041053641677102
+4,"24d member Delta_par NEE 1 km, min over p10..p90",V24,-0.14554326350575275
+4,"24d member Delta_par NEE 1 km, max over p10..p90",V24,0.11016932875044616
+4,24d member Delta_par NEE 1 km changes sign (p10 vs p90),V24,1.0
+4,24d Delta_par R_eco 1 km (DEFAULT - ALPS),V24,-1.054463999689489
+4,"DJF Delta_res NEE 54 km, ALPS central",V25,-0.09949699730522965
+4,"DJF member Delta_par NEE 1 km, min over p10..p90",V25,-0.02161296723378814
+4,"DJF member Delta_par NEE 1 km, max over p10..p90",V25,0.019465177506605036
+4,DJF member Delta_par NEE 1 km changes sign (p10 vs p90),V25,1.0
+4,DJF Delta_par R_eco 1 km (DEFAULT - ALPS),V25,-0.3244412912963844
+4,"MAM Delta_res NEE 54 km, ALPS central",V25,0.2621548730279647
+4,"MAM member Delta_par NEE 1 km, min over p10..p90",V25,-0.262466330647132
+4,"MAM member Delta_par NEE 1 km, max over p10..p90",V25,0.23595001444866492
+4,MAM member Delta_par NEE 1 km changes sign (p10 vs p90),V25,1.0
+4,MAM Delta_par R_eco 1 km (DEFAULT - ALPS),V25,-0.5853958854371945
+4,"JJA Delta_res NEE 54 km, ALPS central",V25,0.7259975316790674
+4,"JJA member Delta_par NEE 1 km, min over p10..p90",V25,-0.07347489991742773
+4,"JJA member Delta_par NEE 1 km, max over p10..p90",V25,0.08664188792722083
+4,JJA member Delta_par NEE 1 km changes sign (p10 vs p90),V25,1.0
+4,JJA Delta_par R_eco 1 km (DEFAULT - ALPS),V25,-1.2481184692083684
+4,"SON Delta_res NEE 54 km, ALPS central",V25,-0.006741244979330722
+4,"SON member Delta_par NEE 1 km, min over p10..p90",V25,-0.1657626449854837
+4,"SON member Delta_par NEE 1 km, max over p10..p90",V25,0.1601139368075464
+4,SON member Delta_par NEE 1 km changes sign (p10 vs p90),V25,1.0
+4,SON Delta_par R_eco 1 km (DEFAULT - ALPS),V25,-0.7871432777616432
+4,"24d Delta_res NEE 54 km, ALPS central",V25,0.220478540605618
+4,"24d member Delta_par NEE 1 km, min over p10..p90",V25,-0.13082921069595788
+4,"24d member Delta_par NEE 1 km, max over p10..p90",V25,0.12554275417250893
+4,24d member Delta_par NEE 1 km changes sign (p10 vs p90),V25,1.0
+4,24d Delta_par R_eco 1 km (DEFAULT - ALPS),V25,-0.7362747309258979
