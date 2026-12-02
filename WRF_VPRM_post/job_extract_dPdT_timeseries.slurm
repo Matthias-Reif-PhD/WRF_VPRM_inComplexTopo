@@ -4,7 +4,6 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem-per-cpu=2G
 #SBATCH --time=02:00:00
-#SBATCH --array=0-4
 
 set -euo pipefail
 
@@ -42,16 +41,14 @@ PYTHON="$CONDA_ENV_WRF_VPRM/bin/python"
 cd "$WORK_DIR"
 
 # ------------------------------------------------------------------
-# One tag per array task; both sim types. dPdT is fully engine-based with
-# --tag, so it does not depend on the recompute NetCDFs.
+# DEFAULT: online REF channels, no recompute tag; both sim types.
+# (The V25_DT calibrations are recomputed by job_V25DT_dPdT.slurm.)
 # ------------------------------------------------------------------
-TAGS=(topt_p10rt topt_p25rt topt_p50 topt_p75rt topt_p90rt)
-tag="${TAGS[$SLURM_ARRAY_TASK_ID]}"
 start_date="2012-01-01 00:00:00"
 end_date="2012-12-31 00:00:00"
 
 for sim_typ in "" "_cloudy"; do
-  echo "=== extract dPdT (tag=${tag}, sim='${sim_typ}') ==="
+  echo "=== extract dPdT (online channels incl. REF, sim='${sim_typ}') ==="
   srun "$PYTHON" extract_dPdT_timeseries.py \
-      -s "$start_date" -e "$end_date" -t "$sim_typ" --tag "$tag"
+      -s "$start_date" -e "$end_date" -t "$sim_typ"
 done
