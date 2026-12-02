@@ -16,6 +16,7 @@ export OUTFOLDER="$REPO/WRF_VPRM_post/plots_V25_DT/"
 export VPRM_CALIB=V25_DT
 export FIGAPPX_VERSION=V25_DT
 for kv in ${FIG_ENV:-}; do export "$kv"; done
+mkdir -p "$OUTFOLDER"   # plots_*/ is not tracked; a fresh checkout has no output folder
 module purge
 module load $CONDA_MODULE
 eval "$("$UIBK_CONDA_DIR/bin/conda" shell.bash hook)"
