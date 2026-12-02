@@ -1,19 +1,20 @@
 """
 diag_round3_V25DT_missing_numbers.py (round 3, V25_DT copy of diag_round3_V25_missing_numbers.py, read-only on existing outputs)
 Values the manuscript / response quote that REPORT_weighting_check.md does not give, for
-V24 (recomputed with the same method, to check against the paper) and V25.
+V25_DT and DEFAULT. (The V24 rows of round 3 needed inputs that v0.5 no longer ships;
+they are kept on the branch revision3-working.)
 (PROMPT_cluster_V25_missing_numbers.md, items 1-4; item 5 is a print of the V25 tables.)
 
 1  Day/night split of Delta_res NEE: domain-mean series (area of analysis), each hourly
    timestep classified by its own 1 km S_down (night = 0, day > 0), mean over the 12 days
-   of a regime; ALPS (V24 topt_p50 / V25) and DEFAULT.
-2  Single-driver swaps: csv/diag_round3_dT_weighting{,_cloudy}_linear{,_V25}.csv (the
+   of a regime; ALPS (V25_DT) and DEFAULT.
+2  Single-driver swaps: csv/diag_round3_dT_weighting{,_cloudy}_linear_V25_DT.csv (the
    response used --method linear): daytime (S1_mean > 0) means of dGPP_T, dGPP_S, dGPP;
    dRECO_T / dRECO (all hours); vegetation-weighted dT 09-13 UTC.
-3  First-order temperature shares: csv/dPdT_timeseries_..._1km_{recalc_topt_p50,recalc_V25,REF}
+3  First-order temperature shares: csv/dPdT_timeseries_..._1km_{recalc_V25_DT,REF}
    {,_cloudy}.csv, ratio of the means over both regimes (model / real), per grid and the
    mean of the two grids. Linear-perturbation shares: per-timestep components of Fig. 11
-   (DUMP_LINPERT) in csv/linpert (V24) and csv/linpert_V25 (V25), both regimes pooled,
+   (DUMP_LINPERT) in csv/linpert_V25_DT, both regimes pooled,
    gross share = |mean component| / sum |mean components|.
 4  Tower ranges (csv/diag_round3_V25_towers.csv) and member / seasonal values from the
    domain series of the five members.
@@ -47,7 +48,7 @@ def dom(tag, sim):
 
 # ---- 1 day / night split of Delta_res NEE ----
 for sim, reg in (("", "clear"), ("_cloudy", "cloudy")):
-    for ver, tag in (("V24", "topt_p50"), ("V25_DT", "V25_DT"), ("DEFAULT", "REF")):
+    for ver, tag in (("V25_DT", "V25_DT"), ("DEFAULT", "REF")):
         d = dom(tag, sim)
         night = d["SWDOWN_1km"] <= 0
         for r in ("9km", "54km"):
@@ -57,7 +58,7 @@ for sim, reg in (("", "clear"), ("_cloudy", "cloudy")):
 
 # ---- 2 single-driver swaps (linear mapping, as in the response) ----
 for sim, reg in (("", "clear"), ("_cloudy", "cloudy")):
-    for ver, suf in (("V24", ""), ("V25_DT", "_V25_DT")):
+    for ver, suf in (("V25_DT", "_V25_DT"),):
         d = pd.read_csv(CSV / f"diag_round3_dT_weighting{sim}_linear{suf}.csv", index_col=0, parse_dates=True)
         day = d.S1_mean > 0
         mid = (d.index.hour >= 9) & (d.index.hour <= 13)
@@ -69,7 +70,7 @@ for sim, reg in (("", "clear"), ("_cloudy", "cloudy")):
             put(2, f"{reg} vegetation-weighted dT 09-13 UTC {r} [K]", ver, d.loc[mid, f"dT_vegw_{r}"].mean())
 
 # ---- 3a first-order temperature shares (dPdT) ----
-for ver, tag in (("V24", "recalc_topt_p50"), ("V25_DT", "recalc_V25_DT"), ("DEFAULT", "REF")):
+for ver, tag in (("V25_DT", "recalc_V25_DT"), ("DEFAULT", "REF")):
     d = pd.concat([pd.read_csv(CSV / f"dPdT_timeseries_{SPAN}_1km_{tag}{s}.csv", index_col=0)
                    for s in ("", "_cloudy")])
     for v, lab in (("dGPP", "GPP (T2m >= 5 C)"), ("dRECO", "R_eco")):
@@ -81,7 +82,7 @@ for ver, tag in (("V24", "recalc_topt_p50"), ("V25_DT", "recalc_V25_DT"), ("DEFA
 
 # ---- 3b linear-perturbation shares (Fig. 11 components) ----
 COMP = ["dlambda", "dTscale", "dWscale", "dPscale", "dRAD", "dEVI", "Residual"]
-for ver, folder in (("V24", CSV / "linpert"), ("V25_DT", CSV / "linpert_V25_DT")):
+for ver, folder in (("V25_DT", CSV / "linpert_V25_DT"),):
     for r in ("9km", "54km"):
         for t2, dl in (("", "all"), ("_T2ge5", "T2m>=5C")):
             d = pd.concat([pd.read_csv(folder / f"components{s}_L2_linpert_{r}-1km_2012-01-01_2012-12-31{t2}.csv",
@@ -97,15 +98,14 @@ for ver, folder in (("V24", CSV / "linpert"), ("V25_DT", CSV / "linpert_V25_DT")
 # ---- 4 towers, members, seasons ----
 T = pd.concat([pd.read_csv(CSV / "diag_round3_V25_towers.csv"), pd.read_csv(CSV / "diag_round3_NTvsDT_towers.csv")])
 T = T.drop_duplicates(["tag", "site", "flux", "channel"])
-for ver, tag in (("V24", "topt_p50"), ("V25_DT", "V25_DT")):
+for ver, tag in (("V25_DT", "V25_DT"),):
     a = T[(T.tag == tag) & (T.channel == "ALPS")].pivot(index="site", columns="flux", values="MB")
     put(4, "tower ALPS GPP MB min", ver, a.GPP.min())
     put(4, "tower ALPS GPP MB max", ver, a.GPP.max())
     put(4, "tower ALPS R_eco MB: number of sites > 0", ver, (a.RECO > 0).sum())
     put(4, "tower ALPS NEE MB: number of sites > 0 (no overestimated uptake)", ver, (a.NEE > 0).sum())
 REF = pd.concat([dom("REF", s) for s in ("", "_cloudy")])
-for ver, tags in (("V24", ["topt_p10rt", "topt_p25rt", "topt_p50", "topt_p75rt", "topt_p90rt"]),
-                  ("V25_DT", ["V25_DT_p10", "V25_DT_p25", "V25_DT", "V25_DT_p75", "V25_DT_p90"])):
+for ver, tags in (("V25_DT", ["V25_DT_p10", "V25_DT_p25", "V25_DT", "V25_DT_p75", "V25_DT_p90"]),):
     D = {t: pd.concat([dom(t, s) for s in ("", "_cloudy")]) for t in tags}
     c = tags[2]
     for sn, mo in list(M.SEASONS) + [("24d", M.ALL_MONTHS)]:
