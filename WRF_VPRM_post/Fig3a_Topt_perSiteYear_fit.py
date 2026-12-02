@@ -11,7 +11,7 @@ Historical note: this script used to draw both panels of Fig.~\\ref{fig:ToptAlps
       locates Topt (Fig. ToptAlps a). By default only GRA_IT-MBo 2012 is saved.
   (b) boxplot_Topt_Alps.pdf                 -- the per-PFT Topt distribution used as
       the T_opt percentile sensitivity ensemble (Fig. ToptAlps b): box = p25-p75,
-      whiskers = p10-p90, central line = V24 (per-site-mean) Topt.
+      whiskers = p10-p90, central line = V25 (per-site-mean) Topt.
 
 GMD revision (RC2): Topt is now derived from GPP (GPP_NT_VUT_USTAR50) instead of NEE.
 An upward Gaussian is fitted to the binned diurnal-mean GPP as a function of
@@ -60,7 +60,7 @@ site_info = pd.read_csv(
 )
 # Per-PFT percentile ensemble (per-site-mean basis) -- panel (b) is drawn from this so
 # it matches the sigma_Topt members used elsewhere in the revision.
-PERC_CSV = ROOT / "VPRM_tools" / "topt_percentiles.csv"
+PERC_CSV = ROOT / "VPRM_tools" / "topt_percentiles_V25.csv"
 
 plot_data = True  # save the single per-site-year GPP fit plots (panel a)
 save_data = True  # save filtered_Topt_values.csv
@@ -322,11 +322,11 @@ for folder in sorted(os.listdir(base_path)):
                 r = perc.loc[target_pft]
                 ax.axvspan(
                     r["p10"], r["p90"], color="#bbbbbb", alpha=0.35,
-                    label=r"ALPS p10-p90 (ens.)",
+                    label=r"p10-p90 (ens.)",
                 )
                 ax.axvspan(
                     r["p25"], r["p75"], color="#555555", alpha=0.55,
-                    label=r"ALPS p25-p75 (ens.)",
+                    label=r"p25-p75 (ens.)",
                 )
                 ax.axvline(
                     r["p50"], color="black", ls="-", lw=2,
@@ -464,8 +464,8 @@ if plot_boxplot:
 
     legend_elems = [
         Patch(facecolor="#bbbbbb", edgecolor="#333333", alpha=0.55,
-              label=r"ALPS p25-p75 (ens.)"),
-        Line2D([0], [0], color="#333333", lw=1.6, label=r"ALPS p10-p90 (ens.)"),
+              label=r"p25-p75 (ens.)"),
+        Line2D([0], [0], color="#333333", lw=1.6, label=r"p10-p90 (ens.)"),
         # The box's median line is the central T_opt, which is the MEAN of the
         # per-site means (topt_percentiles.csv p50 column = V24_CENTRAL), not a
         # median -- say so rather than letting the box style imply otherwise.
@@ -474,7 +474,7 @@ if plot_boxplot:
         # upper left and already clips the DBF column, so the extra words would
         # widen the overlap. The full statement belongs in the caption.
         Line2D([0], [0], color="black", lw=2.6,
-               label="central $T_{opt}$ (V24, mean)"),
+               label="central $T_{opt}$ (V25, mean)"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#666666",
                markeredgecolor="black", markersize=9, label="site means"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#666666",

@@ -68,13 +68,24 @@ def migliavacca_LinGPP(
     return reco_LinGPP_mumol_per_sec
 
 
-def calculate_NNSE_randunc(observed_values, predicted_values, random_uncertainty):
+def calculate_NNSE_randunc(
+    observed_values, predicted_values, random_uncertainty, weighting="inverse_norm"
+):
     """
     Calculate the Normalized Nash-Sutcliffe Efficiency (NNSE) weighted by random uncertainty.
 
     Parameters:
         observed_values (array-like): Observed values.
         predicted_values (array-like): Predicted values.
+        random_uncertainty (array-like): sigma_t (NEE_VUT_USTAR50_RANDUNC) of the same half-hours.
+        weighting (str): the weight w_t in
+            NSE = 1 - sum((w_t * (obs - mod))**2) / sum((w_t * (obs - mean_obs))**2)
+            "inverse_norm" (default) w_t = 1 - (sigma_t - min sigma) / (max sigma - min sigma),
+                           min and max over the half-hours passed in (those entering the fit):
+                           the weight of Eq. (A3) of the paper, so that uncertain half-hours
+                           count less. w_t = 1 for all half-hours if fewer than 80 % have a
+                           finite sigma_t; otherwise half-hours with NaN sigma_t get w_t = 0.
+            "none"         w_t = 1 (sensitivity runs)
 
     Returns:
         float: Nash-Sutcliffe Efficiency (NSE) value.
@@ -82,10 +93,23 @@ def calculate_NNSE_randunc(observed_values, predicted_values, random_uncertainty
     # Calculate mean of observed values
     mean_observed = np.mean(observed_values)
 
+    if weighting not in ("inverse_norm", "none"):
+        raise ValueError(f"unknown weighting {weighting!r}")
+
     # Check availability of random uncertainty (>80% non-NaN values)
     valid_uncertainty = np.isfinite(random_uncertainty)
-    if np.sum(valid_uncertainty) / len(random_uncertainty) < 0.8:
+    if weighting == "none" or np.sum(valid_uncertainty) / len(random_uncertainty) < 0.8:
         random_uncertainty = np.ones_like(random_uncertainty)
+    else:  # inverse_norm
+        sig = np.asarray(random_uncertainty, dtype=float)
+        ok = np.isfinite(sig)
+        s_min, s_max = sig[ok].min(), sig[ok].max()
+        if s_max > s_min:
+            w = 1.0 - (sig - s_min) / (s_max - s_min)
+        else:
+            w = np.ones_like(sig)
+        # NaN sigma -> weight 0
+        random_uncertainty = np.where(ok, w, 0.0)
 
     # Calculate numerator and denominator for NSE
     numerator = np.sum((random_uncertainty * (observed_values - predicted_values)) ** 2)
@@ -141,6 +165,13 @@ def main():
     V21 - testing for Pmodel
     V22 - changed to PAR_conversion = 1 only 2012
     V23 - also PAR_conversion = 1 all years
+    V24 - GPP-based T_opt + T_max fix (GMD revision; tag diff_evo_V24_SW_05)
+          NOTE: V15-V24 multiplied each residual by sigma_t itself (effective weight
+          sigma_t**2), so uncertain half-hours counted MORE -- the opposite of Eq. (A3).
+          Removed in round 3; the V24 xlsx files are the only record of it.
+    V25 - round 3 (all defaults): NT partitioning, inverse_norm NNSE weight (Eq. A3),
+          class T_opt = mean of site means, seed 42 (tag diff_evo_V25; see
+          submit_jobs_tune_VPRM_weighting.sh and REPORT_weighting_check.md)
     """
 
     if len(sys.argv) > 1:  # to run all on cluster with 'submit_jobs_tune_VPRM.sh'
@@ -174,8 +205,47 @@ def main():
                 "optimisation."
             ),
         )
+        parser.add_argument(
+            "--weighting",
+            choices=["inverse_norm", "none"],
+            default="inverse_norm",
+            help=(
+                "residual weight in the NNSE objective (see calculate_NNSE_randunc): "
+                "'inverse_norm' (default, Eq. A3) or 'none' (w = 1)"
+            ),
+        )
+        parser.add_argument(
+            "--topt_set",
+            choices=["sitemean", "v24"],
+            default="sitemean",
+            help=(
+                "class T_opt of ENF/DBF/MF/GRA: 'sitemean' (default, V25) = mean of the "
+                "per-site means of topt_raw_persiteyear.csv; 'v24' = the published V24 "
+                "values. Percentile tags (_pXX) and -y (SITE) override it as before."
+            ),
+        )
+        parser.add_argument(
+            "--partitioning",
+            choices=["DT", "NT"],
+            default="DT",
+            help=(
+                "FLUXNET flux partitioning of the fit targets GPP and R_eco: 'DT' "
+                "(default; V25_DT, the paper calibration, and V24) or 'NT' (variant V25, "
+                "rejected; negative GPP_NT clipped to 0). T_opt is derived from NT GPP either way."
+            ),
+        )
+        parser.add_argument(
+            "--seed",
+            type=int,
+            default=42,
+            help="seed of differential_evolution (default 42, V25; -1 = unseeded, as V24)",
+        )
         args = parser.parse_args()
 
+        partitioning = args.partitioning
+        seed = None if args.seed < 0 else args.seed
+        weighting = args.weighting
+        topt_set = args.topt_set
         replot = args.replot
         base_path = args.base_path
         maxiter = args.maxiter
@@ -187,12 +257,21 @@ def main():
     else:  # to run locally for single cases
         base_path = f"{SCRATCH_PATH}/DATA/Fluxnet2015/Alps/"
         maxiter = 42  # (default=100 takes ages)
-        opt_method = "diff_evo_V23"  # version of diff evo
+        opt_method = "diff_evo_V25"  # version of diff evo
         CO2_parametrization = "old"  # "old","new", "migli"
         folder = "FLX_IT-MBo_FLUXNET2015_FULLSET_2003-2013_1-4"
         single_year = True  # True for local testing, default=False
         year_to_plot = 2012
         replot = os.getenv("VPRM_REPLOT", "0") not in ("0", "")
+        weighting = "inverse_norm"
+        topt_set = "sitemean"
+        partitioning = "NT"
+        seed = 42
+    # Since the sigma weight was removed no run can reproduce the published (V24) files,
+    # so every run is treated as a variant: never overwrite an existing xlsx.
+    variant_run = True
+    print(f"weighting = {weighting}, topt_set = {topt_set}, partitioning = {partitioning}, "
+          f"seed = {seed}, opt_method = {opt_method}")
 
     VEGFRA = 1  # not applied for EC measurements, set to 1
     site_info = pd.read_csv(base_path + "site_info_all_FLUXNET2015.csv")
@@ -213,6 +292,7 @@ def main():
             df_year[r_eco][mask].to_list(),
             np.array(Reco_VPRM)[mask],
             df_year[randunc][mask],
+            weighting=weighting,
         )
         return 1 - results
 
@@ -242,6 +322,7 @@ def main():
             df_year[gpp][mask].to_list(),
             np.array(GPP_VPRM)[mask],
             df_year[randunc][mask],
+            weighting=weighting,
         )
         return 1 - results
 
@@ -278,6 +359,7 @@ def main():
             df_year[r_eco][mask].to_list(),
             np.array(Reco_VPRM)[mask],
             df_year[randunc][mask],
+            weighting=weighting,
         )
         return 1 - results
 
@@ -307,6 +389,7 @@ def main():
             df_year[gpp][mask].to_list(),
             np.array(GPP_VPRM)[mask],
             df_year[randunc][mask],
+            weighting=weighting,
         )
         return 1 - results
 
@@ -332,6 +415,7 @@ def main():
             df_year[r_eco][mask].to_list(),
             np.array(reco_LinGPP)[mask],
             df_year[randunc][mask],
+            weighting=weighting,
         )
         return 1 - results
 
@@ -346,6 +430,7 @@ def main():
             df_year[gpp][mask].to_list(),
             np.array(GPP_optimized)[mask],
             df_year[randunc][mask],
+            weighting=weighting,
         )
         return 1 - results
 
@@ -434,12 +519,15 @@ def main():
     XUT = "VUT"  # VUT or CUT method
     timestamp = "TIMESTAMP_START"
     t_air = "TA_F"  # Air temperature, consolidated from TA_F_MDS and TA_ERA
+    # partitioning of the fit targets: DT up to V24; NT from V25 (round 3), matching the
+    # manuscript (Sect. 2.2.1), De et al. (2025), the T_opt derivation (GPP_NT) and the
+    # FLUXNET evaluation (GPP_NT/RECO_NT); cf. branch revision2-NT-V25 (a6cf1e6, 9deef5b)
     gpp = (
-        "GPP_DT_" + XUT + "_USTAR50"
+        f"GPP_{partitioning}_" + XUT + "_USTAR50"
     )  # Gross Primary Production, from Daytime partitioning method, reference selected from GPP versions using model efficiency (MEF).
     r_eco = (
-        "RECO_DT_" + XUT + "_USTAR50"
-    )  # is just used for plotting and R2 out of interest
+        f"RECO_{partitioning}_" + XUT + "_USTAR50"
+    )  # fit target of alpha and beta (objective_function_VPRM_old_Reco)
     nee = (
         "NEE_" + XUT + "_USTAR50"
     )  # Net Ecosystem Exchange, using Variable Ustar Threshold (VUT) for each year, reference selected on the basis of the model efficiency (MEF).
@@ -495,7 +583,13 @@ def main():
     # df_site.drop(columns=[sw_in], inplace=True)
     # see Ranit 2024 Appendix B: Data screening for model optimization
     df_site.loc[df_site[sw_in] == 0, gpp] = 0
-    df_site.loc[df_site[gpp] < 0, gpp] = np.nan
+    if partitioning == "NT":
+        # GPP_NT = modelled Reco - NEE goes negative by noise in ~22 % of daytime
+        # half-hours; NaN-ing them would trip the 20 % gap filter (143 -> 103
+        # site-years, five sites lost), so clip to 0 as at night (9deef5b)
+        df_site.loc[df_site[gpp] < 0, gpp] = 0
+    else:
+        df_site.loc[df_site[gpp] < 0, gpp] = np.nan  # never fires for GPP_DT
 
     # just use fluxnet qualities 0 and 1 --> 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor
     df_site.loc[df_site[nee_qc] > 1, nee] = np.nan
@@ -991,18 +1085,29 @@ def main():
     start_year = df_site_and_modis[timestamp].dt.year.min()
     end_year = df_site_and_modis[timestamp].dt.year.max() + 1
 
+    # V25 class T_opt: GPP-based (GPP_NT_VUT_USTAR50), mean of the per-site means of the
+    # non-red per-site-year fits in topt_raw_persiteyear.csv (136 site-years; the per-site
+    # values of Table C2). WET (no wetland data on LEO5), SHB (no Alpine SHB) and CRO
+    # (crop cut) keep fixed values.
     T_opt = {
-        "ENF": 16.42,
-        "DBF": 23.94,
+        "ENF": 16.20,
+        "DBF": 23.80,
         "MF": 19.60,
         "SHB": 20.0,
         "WET": 20.23,
         "CRO": 22.0,
-        "GRA": 18.56,
-    }  # GPP-based Topt (GPP_NT_VUT_USTAR50) for the GMD revision; SHB/CRO kept as defaults (no Alpine SHB; crop cut). Previous NEE-based: ENF 14.25, DBF 23.58, MF 18.41, WET 17.64, GRA 15.88
+        "GRA": 18.75,
+    }
+    if topt_set == "v24":
+        # published V24 (hand-set 2026-06-28, a726214; not reproducible from the per-site
+        # fits, see REPORT_weighting_check.md). Previous NEE-based: ENF 14.25, DBF 23.58,
+        # MF 18.41, WET 17.64, GRA 15.88
+        T_opt.update({"ENF": 16.42, "DBF": 23.94, "MF": 19.60, "GRA": 18.56})
+    print(f"[topt_set {topt_set}] ENF={T_opt['ENF']} DBF={T_opt['DBF']} "
+          f"MF={T_opt['MF']} GRA={T_opt['GRA']}")
     # --- Topt sensitivity: if opt_method carries a percentile tag (_p10/_p25/_p50/_p75/_p90),
     #     override the central T_opt for ENF/DBF/GRA from topt_percentiles.csv (others unchanged).
-    #     p50 == V24 central (identical to the dict above) for backward compatibility.
+    #     The p50 column of topt_percentiles.csv is the V24 central value.
     _topt_pct = next(
         (
             _p
@@ -1043,6 +1148,10 @@ def main():
         except:
             print(f"The site {site_name} has no specific T_opt for 2012")
     Topt = T_opt[target_pft]
+    _out_xlsx = os.path.join(base_path, folder, f"{site_name}_{target_pft}_optimized_params_"
+                             f"{CO2_parametrization}_{opt_method}_{maxiter}.xlsx")
+    if variant_run and not replot and os.path.exists(_out_xlsx):
+        raise SystemExit(f"{_out_xlsx} exists -- variant runs never overwrite; use a new opt_method tag")
     # for year in range(start_year, start_year + 3):  # TODO: set years here manually
     for year in range(start_year, end_year):
         print(f"processing {year} for {site_name}")
@@ -1138,6 +1247,7 @@ def main():
                 objective_function_VPRM_old_Reco,
                 bounds_Reco,
                 maxiter=maxiter,  # Number of generations
+                rng=seed,  # None = unseeded (V24 and earlier)
                 disp=True,
             )
 
@@ -1156,6 +1266,7 @@ def main():
                 objective_function_VPRM_old_GPP,
                 bounds_GPP,
                 maxiter=maxiter,  # Number of generations
+                rng=seed,  # None = unseeded (V24 and earlier)
                 disp=True,
             )
             optimized_params = result.x
@@ -1175,6 +1286,7 @@ def main():
                 objective_function_VPRM_new_Reco,
                 bounds_Reco,
                 maxiter=maxiter,  # Number of generations
+                rng=seed,  # None = unseeded (V24 and earlier)
                 disp=True,
             )
 
@@ -1204,6 +1316,7 @@ def main():
                 objective_function_VPRM_new_GPP,
                 bounds_GPP,
                 maxiter=maxiter,  # Number of generations
+                rng=seed,  # None = unseeded (V24 and earlier)
                 disp=True,
             )
             [Topt, PAR0, lambd] = result.x
@@ -1233,6 +1346,7 @@ def main():
                 objective_function_pmodel_subdaily,
                 bounds_pmodel,
                 maxiter=maxiter,
+                rng=seed,  # None = unseeded (V24 and earlier)
                 integrality=(0, 1, 1),  # Forces parameters to be integers
                 disp=True,
             )
@@ -1325,6 +1439,7 @@ def main():
                 objective_function_migliavacca_LinGPP,
                 bounds=global_boundaries,
                 maxiter=maxiter,
+                rng=seed,  # None = unseeded (V24 and earlier)
                 disp=True,
             )
             R_lai0, alpha_lai, k2, E0, alpha_p, k_mm = result.x
@@ -1603,6 +1718,12 @@ def main():
         )
 
     ########################## plot each site year ################################
+
+    if variant_run:
+        # these two figures carry no opt_method tag and do not depend on the variant:
+        # leave the existing files untouched
+        print(f"{site_name} completed successfully (variant run: input/first-guess plots skipped)")
+        return
 
     plot_site_input(
         df_site_and_modis, timestamp, site_name, folder, base_path, variables

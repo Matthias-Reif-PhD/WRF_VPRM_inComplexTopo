@@ -39,3 +39,12 @@ WRF_VPRM_post/plots/components_cloudy_L2_members_*.csv
 # Glauch-tagged byproducts outside glauch_sensitivity/ itself -- same
 # archived/not-in-paper status, zero references from any current script
 WRF_VPRM_post/csv/*recalc_glauch*
+
+# v0.5: run logs, figure output folders and IDE settings stay local
+VPRM_tools/logs/
+WRF_VPRM_post/logs*/
+WRF_VPRM_post/plots_*/
+.vscode/
+# never track API credentials
+**/clms_key.json
+**/*_key.json

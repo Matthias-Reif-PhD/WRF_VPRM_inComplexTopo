@@ -211,8 +211,9 @@ FS_TICK = 13  # -> ~6.6 pt printed
 FS_LEGEND = 14  # legend strip is wider, so it keeps ~7 pt
 
 # ---- Percentile / channel helpers (recompute-aware) ----
-ALPS_TAGS = ["topt_p10rt", "topt_p25rt", "topt_p50", "topt_p75rt", "topt_p90rt"]  # pXXrt: PAR0/lambda re-fitted at each Topt percentile (build_member_param_csvs.py)
-MEDIAN_TAG = "topt_p50"
+CALIB = os.getenv("VPRM_CALIB", "V25_DT")  # calibration tag (round 3): V25 (NT) or V25_DT; members are <CALIB>_pXX
+ALPS_TAGS = [f"{CALIB}_p10", f"{CALIB}_p25", CALIB, f"{CALIB}_p75", f"{CALIB}_p90"]  # calibration V25 (round 3): central + T_opt percentile members, PAR0/lambda re-fitted at each T_opt (build_member_param_csvs_V25.py); V24 tags were topt_p10rt..topt_p90rt, topt_p50
+MEDIAN_TAG = CALIB  # central V25 set (V24: topt_p50)
 PCTS = (10, 25, 50, 75, 90)
 
 
@@ -301,8 +302,8 @@ def save_legend_only_flx(color, outfile):
         "ALPS",
         "DEFAULT",
         "FLUXNET",
-        r"ALPS p25-p75 (ens.)",
-        r"ALPS p10-p90 (ens.)",
+        r"p25-p75 (ens.)",
+        r"p10-p90 (ens.)",
     ]
 
     # 3 columns -> 6 entries in 2 rows. The strip is wider than at ncol=2, so its

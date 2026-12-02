@@ -16,9 +16,12 @@ For each of the five d03 SITE FLUXNET locations:
 Output columns:
   site, pft, vprm_veg_id, t_opt, t_min, t_max, par0, lambda, alpha, beta
 
-Usage: python build_site_param_csv.py
+Usage: python build_site_param_csv.py [--tag diff_evo_V24_SITE] [--ref vprm_params_newGPP_V24.csv]
+                                     [--out vprm_params_site.csv]
+  V25: --tag diff_evo_V25_SITE --ref vprm_params_V25.csv --out vprm_params_site_V25.csv
 ======================================================================
 """
+import argparse
 import os
 import glob
 import pandas as pd
@@ -55,23 +58,23 @@ SITE_GEO = {
 MAXITER = 42
 
 
-def find_xlsx(site):
-    pattern = str(ALPS / f"FLX_{site}_*" / f"{site}_*_optimized_params_old_diff_evo_V24_SITE_{MAXITER}.xlsx")
+def find_xlsx(site, tag="diff_evo_V24_SITE"):
+    pattern = str(ALPS / f"FLX_{site}_*" / f"{site}_*_optimized_params_old_{tag}_{MAXITER}.xlsx")
     hits = glob.glob(pattern)
     if not hits:
         raise FileNotFoundError(
-            f"No V24_SITE xlsx for {site} (maxiter={MAXITER}). "
+            f"No {tag} xlsx for {site} (maxiter={MAXITER}). "
             f"Pattern: {pattern}"
         )
     return hits[0]
 
 
-def main():
-    v24 = pd.read_csv(V24_CSV, comment="#").set_index("pft")
+def main(tag="diff_evo_V24_SITE", ref=V24_CSV, out_csv=OUT_CSV):
+    v24 = pd.read_csv(ref, comment="#").set_index("pft")
     rows = []
 
     for site, (pft, vid) in SITES.items():
-        xlsx = find_xlsx(site)
+        xlsx = find_xlsx(site, tag)
         df = pd.read_excel(xlsx)
         if len(df) != 1:
             raise ValueError(f"{xlsx}: expected 1 row, got {len(df)}")
@@ -92,8 +95,8 @@ def main():
               f"lam={lam:.4f}  alpha={alpha:.4f}  beta={beta:.4f}")
 
     out = pd.DataFrame(rows).rename(columns={"lambda_": "lambda"})
-    out.to_csv(OUT_CSV, index=False)
-    print(f"\nWrote {OUT_CSV}")
+    out.to_csv(out_csv, index=False)
+    print(f"\nWrote {out_csv}")
 
     # Column order matches tab:filtered_sites_alps header:
     # Site & PFT & Latitude & Longitude & AMSL & T_opt & PAR0 & alpha & beta & lambda
@@ -109,4 +112,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="diff_evo_V24_SITE")
+    ap.add_argument("--ref", type=Path, default=V24_CSV)
+    ap.add_argument("--out", type=Path, default=OUT_CSV)
+    a = ap.parse_args()
+    out = a.out if a.out.is_absolute() else HERE / a.out
+    if out != OUT_CSV and out.exists():
+        raise SystemExit(f"{out} exists -- not overwriting")
+    main(a.tag, a.ref if a.ref.is_absolute() else HERE / a.ref, out)

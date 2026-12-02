@@ -47,8 +47,9 @@ variable_groups = {
 # across these tags is drawn as nested bands (dark p25-p75, light p10-p90, p50
 # median line). DEFAULT (the default/reference, RC1's renamed "DF") has no percentile
 # recompute and stays a single online line.
-ALPS_TAGS = ["topt_p10rt", "topt_p25rt", "topt_p50", "topt_p75rt", "topt_p90rt"]  # pXXrt: PAR0/lambda re-fitted at each Topt percentile (build_member_param_csvs.py)
-MEDIAN_TAG = "topt_p50"
+CALIB = os.getenv("VPRM_CALIB", "V25_DT")  # calibration tag (round 3): V25 (NT) or V25_DT; members are <CALIB>_pXX
+ALPS_TAGS = [f"{CALIB}_p10", f"{CALIB}_p25", CALIB, f"{CALIB}_p75", f"{CALIB}_p90"]  # calibration V25 (round 3): central + T_opt percentile members, PAR0/lambda re-fitted at each T_opt (build_member_param_csvs_V25.py); V24 tags were topt_p10rt..topt_p90rt, topt_p50
+MEDIAN_TAG = CALIB  # central V25 set (V24: topt_p50)
 sim_suffixes = ["", "_cloudy"] if plot_cloudy_and_clear else [sim_type]
 
 
@@ -214,9 +215,9 @@ def get_all_legend_elements_combined(
 
     # Topt percentile bands (ALPS spread)
     handles.append(Patch(facecolor="gray", alpha=0.35, linewidth=0))
-    labels.append(r"ALPS p25-p75 (ens.)")
+    labels.append(r"p25-p75 (ens.)")
     handles.append(Patch(facecolor="gray", alpha=0.15, linewidth=0))
-    labels.append(r"ALPS p10-p90 (ens.)")
+    labels.append(r"p10-p90 (ens.)")
 
     return handles, labels
 

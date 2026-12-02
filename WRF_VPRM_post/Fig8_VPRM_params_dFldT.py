@@ -30,42 +30,18 @@ load_dotenv(ROOT / ".env")
 
 
 # ---------------- PFT parameters (clean table) ----------------
+# Read from the central parameter table instead of a hard-coded copy (round 3; the old
+# copy held pre-V24 values, e.g. ENF PAR0 207.69 against 184.47 in V24).
+import pandas as _pd
+_PAR_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"vprm_params_{os.getenv('VPRM_CALIB', 'V25_DT')}.csv")
+_tab = _pd.read_csv(_PAR_CSV, comment="#").set_index("pft")
+_NAMES = {"Evergreen Forest": "ENF", "Deciduous Forest": "DBF", "Mixed Forest": "MF",
+          "Cropland": "CRO", "Grassland": "GRA"}
 pft_parameters: Dict[str, Dict[str, float]] = {
-    "Evergreen Forest": {
-        "PAR_0": 207.69,
-        "alpha": 0.18627740222039335,
-        "beta": 1.6453495029934293,
-        "lambda": 0.467,
-        "Topt": 16.42,
-    },
-    "Deciduous Forest": {
-        "PAR_0": 183.80,
-        "alpha": 0.2323879681886519,
-        "beta": 0.8678708197370003,
-        "lambda": 0.361,
-        "Topt": 23.94,
-    },
-    "Mixed Forest": {
-        "PAR_0": 240.39,
-        "alpha": 0.20136626041893155,
-        "beta": 2.811577670752306,
-        "lambda": 0.248,
-        "Topt": 19.60,
-    },
-    "Cropland": {
-        "PAR_0": 364.15,
-        "alpha": 0.24582294447901698,
-        "beta": 1.1525179918498774,
-        "lambda": 0.230,
-        "Topt": 22.00,
-    },
-    "Grassland": {
-        "PAR_0": 284.87,
-        "alpha": 0.37784002921977233,
-        "beta": 1.5010602215726705,
-        "lambda": 0.771,
-        "Topt": 18.56,
-    },
+    name: {"PAR_0": float(_tab.loc[c, "par0"]), "alpha": float(_tab.loc[c, "alpha"]),
+           "beta": float(_tab.loc[c, "beta"]), "lambda": float(_tab.loc[c, "lambda"]),
+           "Topt": float(_tab.loc[c, "t_opt"])}
+    for name, c in _NAMES.items()
 }
 
 # Colors for plotting (same order as dict iteration)
