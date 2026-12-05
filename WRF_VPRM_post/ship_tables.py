@@ -120,12 +120,12 @@ REPORT_ONLY = [
 TEX_GLOBS = ("Draft_*.tex", "Supplement_*.tex")
 
 # Fallback when no manuscript is next to the repo (the .tex files are gitignored,
-# so a fresh checkout has none): the round-2 figure set, as last shipped.
+# so a fresh checkout has none): the figure set as last shipped (fit figures of V25_DT).
 SHIP_FIGURES_FALLBACK = [
-    "regression_Topt_vs_Tmean_old_Alps_VPRM_optimized_params_diff_evo_V24_SW_05_42.pdf",
-    "boxplot_PFTs_old_Alps_VPRM_optimized_params_diff_evo_V24_SW_05_42.pdf",
-    "boxplot_siteIDs_old_Alps_VPRM_optimized_params_diff_evo_V24_SW_05_42.pdf",
-    "boxplot_NNSE_old_Alps_VPRM_optimized_params_diff_evo_V24_SW_05_42.pdf",
+    "regression_Topt_vs_Tmean_old_Alps_VPRM_optimized_params_diff_evo_V25_DT_42.pdf",
+    "boxplot_PFTs_old_Alps_VPRM_optimized_params_diff_evo_V25_DT_42.pdf",
+    "boxplot_siteIDs_old_Alps_VPRM_optimized_params_diff_evo_V25_DT_42.pdf",
+    "boxplot_NNSE_old_Alps_VPRM_optimized_params_diff_evo_V25_DT_42.pdf",
     "legend_topt_boxplots.pdf",
     "areafluxes_dT_model_2012-07-27_12h.pdf",
     "areafluxes_dGPPdT_1km_radt54_swint1_2012-07-27_12h.pdf",

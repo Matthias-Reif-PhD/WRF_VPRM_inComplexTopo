@@ -514,10 +514,10 @@ df_gpp_topt.to_csv(os.path.join(plot_path, "topt_tmean_pairs.csv"), index=False)
 # requires a finite T_mean and so drops a few site-years, which would make this
 # row disagree with the standalone boxplot_Topt_Alps.pdf.
 df_topt_pts = build_topt_points(min_nee_temp_dict2)
-_perc_csv = ROOT / "VPRM_tools" / "topt_percentiles.csv"
+_perc_csv = ROOT / "VPRM_tools" / "topt_percentiles_V25.csv"
 perc = pd.read_csv(_perc_csv).set_index("PFT") if _perc_csv.exists() else None
 
-version = os.getenv("FIGAPPX_VERSION", "V24_SW_05")  # xlsx suffix -> the DATA; override for the Topt-sensitivity members (e.g. V24_SW_05_p10)
+version = os.getenv("FIGAPPX_VERSION", "V25_DT")  # xlsx suffix -> the DATA (V25_DT = the paper calibration); override for the Topt-sensitivity members (e.g. V25_DT_p10); V24 was V24_SW_05
 iterations = "42"
 # Figure filenames carry the version of the data they were built from. They used
 # to be pinned to the legacy "V23" tag while the data was already V24_SW_05, which
@@ -615,7 +615,7 @@ for CO2_parametrization in ["old"]:  # "migli","old","new"
             os.path.join(
                 os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                 "VPRM_tools",
-                "params_raw_persiteyear.csv",
+                f"params_raw_persiteyear_{version}.csv",  # tagged per calibration (V24 dump: params_raw_persiteyear.csv)
             ),
             index=False,
         )
@@ -797,7 +797,7 @@ for CO2_parametrization in ["old"]:  # "migli","old","new"
             ]
             labels_plot = {
                 "Topt": r"T$_\text{opt}$ [°C]",
-                "RAD0": r"RAD$_0$",
+                "RAD0": r"PAR$_0$",
                 "lambd": r"$\lambda$",
                 "alpha1": r"$\alpha_1$",
                 "alpha2": r"$\alpha_2$",
@@ -817,7 +817,8 @@ for CO2_parametrization in ["old"]:  # "migli","old","new"
                 "beta",
             ]
             labels_plot = {
-                "RAD0": r"RAD$_0$ $[\mu \text{mol m}^{\text{-2}} \text{s}^{-1}]$",
+                # referee round 3: the half-saturation value is called PAR0 in the text
+                "RAD0": r"PAR$_0$ $[\mu \text{mol m}^{\text{-2}} \text{s}^{-1}]$",
                 "lambd": r"$\lambda$ [-]",
                 "alpha": r"$\alpha$ $[\frac{\mu \text{mol m}^{\text{-2}} \text{s}^{-1}}{K}]$",
                 "beta": r"$\beta$ $[\mu \text{mol m}^{\text{-2}} \text{s}^{-1}]$",

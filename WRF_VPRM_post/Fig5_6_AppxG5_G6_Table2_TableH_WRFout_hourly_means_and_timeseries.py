@@ -51,13 +51,20 @@ def fmt(v, nd=2):
     if math.isnan(v):
         return "--"
     q = Decimal(1).scaleb(-nd)
-    return str(Decimal(str(v)).quantize(q, rounding=ROUND_HALF_UP))
+    out = Decimal(str(v)).quantize(q, rounding=ROUND_HALF_UP)
+    # Collapse negative zero (ported from 2c335f5, branch revision2-NT-V25). A quantity
+    # too small to show at this precision has no meaningful sign; "-0.00" against
+    # "+0.00" from two routes to the same ~0 value also broke _assert_paper_view_subset.
+    if out == 0:
+        out = abs(out)
+    return str(out)
 
 # ALPS is the offline recompute over a Topt percentile sweep; the spread across
 # these tags is drawn as nested bands (dark p25-p75, light p10-p90, p50 median
 # line). DEFAULT (RC1's renamed "DF") has no percentile recompute -> single line.
-ALPS_TAGS = ["topt_p10", "topt_p25", "topt_p50", "topt_p75", "topt_p90"]
-MEDIAN_TAG = "topt_p50"
+CALIB = os.getenv("VPRM_CALIB", "V25_DT")  # calibration tag (round 3): V25 (NT) or V25_DT; members are <CALIB>_pXX
+ALPS_TAGS = [f"{CALIB}_p10", f"{CALIB}_p25", CALIB, f"{CALIB}_p75", f"{CALIB}_p90"]  # calibration V25 (round 3): central + T_opt percentile members, PAR0/lambda re-fitted at each T_opt (build_member_param_csvs_V25.py); V24 tags were topt_p10rt..topt_p90rt, topt_p50
+MEDIAN_TAG = CALIB  # central V25 set (V24: topt_p50)
 PCTS = (10, 25, 50, 75, 90)
 
 # ---- Figure geometry ----
@@ -292,9 +299,9 @@ def get_legend_elements(resolutions, resolution_colors):
 
     # Topt percentile bands (ALPS spread).
     handles.append(Patch(facecolor="gray", alpha=0.35, linewidth=0))
-    labels.append(r"ALPS p25-p75 (ens.)")
+    labels.append(r"p25-p75 (ens.)")
     handles.append(Patch(facecolor="gray", alpha=0.15, linewidth=0))
-    labels.append(r"ALPS p10-p90 (ens.)")
+    labels.append(r"p10-p90 (ens.)")
 
     return handles, labels
 
@@ -353,9 +360,9 @@ def save_legend_only_diff(
     # nested fill_betweens (alpha 0.15 / 0.35) same as plot_hourly_averages, so
     # this legend needs to document them too.
     handles.append(Patch(facecolor="gray", alpha=0.35, linewidth=0))
-    labels.append(r"ALPS p25-p75 (ens.)")
+    labels.append(r"p25-p75 (ens.)")
     handles.append(Patch(facecolor="gray", alpha=0.15, linewidth=0))
-    labels.append(r"ALPS p10-p90 (ens.)")
+    labels.append(r"p10-p90 (ens.)")
 
     fig = plt.figure(figsize=LEGEND_DIFF_FIGSIZE)
     fig.legend(
@@ -488,8 +495,8 @@ def plot_timeseries_by_resolution(
             Patch(facecolor="gray", alpha=0.15, linewidth=0),
         ]
         labels += [
-            r"ALPS p25-p75 (ens.)",
-            r"ALPS p10-p90 (ens.)",
+            r"p25-p75 (ens.)",
+            r"p10-p90 (ens.)",
         ]
 
     plt.xticks(xticks, xticklabels)
@@ -2110,7 +2117,7 @@ def _par_members_header():
         "\\begin{tabular}{ll|rrr|rrr}\n\\toprule\n"
         "& & \\multicolumn{3}{c|}{GPP} & \\multicolumn{3}{c}{NEE} \\\\\n"
         "Season & Set"
-        + (" & $\\Delta_\\text{par}^\\text{1km}$ & $\\Delta_\\text{par}^\\text{54km}$"
+        + (" & $\\Delta_\\text{par}^{s}$, 1~km & $\\Delta_\\text{par}^{s}$, 54~km"
            " & $\\Delta_\\text{res}^\\text{54km}$") * 2
         + " \\\\\n\\midrule\n"
     )
@@ -2175,7 +2182,7 @@ def write_par_members_table(alps_clear, alps_cloudy, ref_clear, ref_cloudy, outf
     pooled_members = [pd.concat([c, d]) for c, d in zip(alps_clear, alps_cloudy)]
     ref_pooled = pd.concat([ref_clear, ref_cloudy])
     p50_idx = ALPS_TAGS.index(MEDIAN_TAG)
-    tag_labels = [t.replace("topt_", "") for t in ALPS_TAGS]
+    tag_labels = [t.replace(f"{CALIB}_", "") if t != MEDIAN_TAG else "p50" for t in ALPS_TAGS]  # V25_p10 -> p10; central printed as "ALPS (central)"
     rows = list(SEASONS) + [("24-day average", ALL_MONTHS)]
     with open(outfile, "w") as f:
         f.write(_par_members_header())

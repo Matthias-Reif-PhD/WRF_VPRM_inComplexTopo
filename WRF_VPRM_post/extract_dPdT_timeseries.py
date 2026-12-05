@@ -235,7 +235,7 @@ def exctract_dPdT_timeseries(wrf_paths, start_date, end_date, sim_type, tag=None
             for wrf_path in wrf_paths[1:]:
                 nc_fidcoarsegrid = nc.Dataset(os.path.join(wrf_path, wrf_file), "r")
                 if use_recomputed:
-                    res_c = wrf_path.split("_")[2]  # "9km" / "54km"
+                    res_c = os.path.basename(wrf_path).split("_")[2]  # "9km" / "54km"
                     SW_c = np.asarray(
                         nc_fidcoarsegrid.variables["SWDOWN"][0, :, :], dtype=np.float64
                     )
@@ -359,7 +359,7 @@ def exctract_dPdT_timeseries(wrf_paths, start_date, end_date, sim_type, tag=None
                     dRECO_real_mean = np.nan
 
                 time = extract_datetime_from_filename(wrf_file)
-                resolution = wrf_path.split("_")[2]
+                resolution = os.path.basename(wrf_path).split("_")[2]
 
                 # Create a fresh data_row for each resolution
                 data_row = {

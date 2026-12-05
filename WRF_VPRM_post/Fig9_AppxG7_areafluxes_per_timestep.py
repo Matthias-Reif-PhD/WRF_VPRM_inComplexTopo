@@ -30,7 +30,7 @@ OUTFOLDER = os.getenv("OUTFOLDER")
 sys.path.insert(0, str(Path(__file__).parent))
 from recompute_vprm_fluxes import load_params, compute_fluxes, _load_vprm_input  # noqa: E402
 
-params = load_params(str(Path(__file__).parent / "vprm_params_newGPP_V24.csv"))
+params = load_params(str(Path(__file__).parent / f"vprm_params_{os.getenv('VPRM_CALIB', 'V25_DT')}.csv"))
 
 # use non-interactive backend for headless environments
 matplotlib.use("Agg")
@@ -395,6 +395,11 @@ print("DEBUG dGPPdT_1km BEFORE first mask: nonnan={}".format(int(np.sum(~np.isna
 for arr in all_fields:
     arr[proj_landmask_54km * stdh_mask == 0] = np.nan
 print("DEBUG dGPPdT_1km AFTER first mask: nonnan={}".format(int(np.sum(~np.isnan(dGPPdT_1km)))))
+# area-of-analysis means of the radiation differences (for the text on Fig. B1 d-f)
+_s1 = np.nanmean(SWDOWN_1km); _ds = np.nanmean(dSWDOWN)
+_r1 = np.nanmean(proj_RAD_scale_54km - dRAD_scale); _dr = np.nanmean(dRAD_scale)
+print("AREA MEANS {} calib={}: SWDOWN_1km={:.2f} dSWDOWN={:.2f} W m-2 ({:.1f} %), RAD_1km={:.3f} dRAD={:.3f} ({:.1f} %), n={}".format(
+    dateime, os.getenv("VPRM_CALIB", "V25_DT"), _s1, _ds, 100 * _ds / _s1, _r1, _dr, 100 * _dr / _r1, int(np.sum(~np.isnan(dSWDOWN)))))
 
 # Terrain height for the Fig. 9 panel (d) context map (referee round 2). Taken
 # HERE, between the two mask loops, and as a COPY:

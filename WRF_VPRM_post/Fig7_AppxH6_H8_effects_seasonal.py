@@ -8,13 +8,13 @@ of the effect sizes, one panel per flux (GPP, R_eco, NEE), for the pooled
 rain).
 
 Bars per panel, in the same order as the shipped tables' columns:
-  Delta_par^p25, Delta_par^p75, Delta_par            (parameter effect, ALPS
+  Delta_par^p10, Delta_par^p90, Delta_par            (parameter effect, ALPS
                                                        subtracted -- Eq. 2)
   Delta_res^9 ALPS,  Delta_res^9 DEFAULT
   Delta_res^54 ALPS, Delta_res^54 DEFAULT            (resolution effect, Eq. 1)
 R_eco has no Topt dependence, so its two percentile slots stay empty.
 
-Delta_par, Delta_par^p25/p75 and Delta_res^9/54 (ALPS) are exactly what
+Delta_par and Delta_res^9/54 (ALPS) are exactly what
 write_seasonal_effects_table[_combined] in
 Fig5_6_AppxG5_G6_Table2_TableH_WRFout_hourly_means_and_timeseries.py computes and ships in
 Table_seasonal_effects_2012{,_cloudy,_all}.tex -- this script calls the same
@@ -86,8 +86,10 @@ def _row(p50, ref, member_dfs, months, var):
     }
     if var != "RECO":
         tagmeans = _member_tagmeans(member_dfs, var, months)
-        row["p25"] = tagmeans[1] - tagmeans[2]
-        row["p75"] = tagmeans[3] - tagmeans[2]
+        # the two percentile slots (internal keys p25/p75) show the outer members
+        # p10 and p90 of the percentile ensemble (tagmeans: p10, p25, central, p75, p90)
+        row["p25"] = tagmeans[0] - tagmeans[2]
+        row["p75"] = tagmeans[4] - tagmeans[2]
     return row
 
 
@@ -157,8 +159,8 @@ assert not _bad
 # ---- figures ------------------------------------------------------------------
 C = {"p25": "#A5D6A7", "p75": "#A5D6A7", "par": "#2E7D32",
      "r9": "blue", "r9d": "lightskyblue", "r54": "red", "r54d": "lightcoral"}
-# MWR (28 Aug 2026): the p25/p75 calibrations are variants of the ALPS parameter
-# set, so they must read as one green family with the ALPS bar rather than as
+# MWR (28 Aug 2026): the p10/p90 calibrations are parameter effects like the
+# DEFAULT - ALPS bar, so they must read as one green family with it rather than as
 # warm colours the eye groups against the blue/red resolution bars. Hatching,
 # leaning opposite ways, distinguishes the two variants without leaving green.
 # Doubled hatch density: at the printed panel size the 3-stroke pattern was
@@ -166,10 +168,11 @@ C = {"p25": "#A5D6A7", "p75": "#A5D6A7", "par": "#2E7D32",
 H = {"p25": "//////", "p75": r"\\\\\\", "par": "", "r9": "", "r9d": "",
      "r54": "", "r54d": ""}
 E = {"p25": "#2E7D32", "p75": "#2E7D32"}
-# every bar is referenced to ALPS, so the ones that are not the DEFAULT counterpart say so
-LBL = {"p25": r"$\Delta_{\mathrm{par}}^{p25}$, ALPS",
-       "p75": r"$\Delta_{\mathrm{par}}^{p75}$, ALPS",
-       "par": r"$\Delta_{\mathrm{par}}$, ALPS",
+# Referee round 3: the parameter effects are labelled by the difference they stand
+# for (Eq. 2, ALPS is always the subtrahend), the resolution effects by their run.
+LBL = {"p25": r"$\Delta_{\mathrm{par}}^{p10}$ = p10 $-$ ALPS",
+       "p75": r"$\Delta_{\mathrm{par}}^{p90}$ = p90 $-$ ALPS",
+       "par": r"$\Delta_{\mathrm{par}}$ = DEFAULT $-$ ALPS",
        "r9": r"$\Delta_{\mathrm{res}}$ 9 km, ALPS",
        "r9d": r"$\Delta_{\mathrm{res}}$ 9 km, DEFAULT",
        "r54": r"$\Delta_{\mathrm{res}}$ 54 km, ALPS",

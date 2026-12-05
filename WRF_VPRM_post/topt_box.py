@@ -202,9 +202,9 @@ def draw_topt_box(
 
 
 def topt_legend_elements(
-    central_label=r"central $T_{opt}$ (V24, mean of site means)",
-    iqr_label=r"ALPS p25-p75 (ens.)",
-    whisker_label=r"ALPS p10-p90 (ens.)",
+    central_label=r"central $T_{opt}$ (V25, mean of site means)",
+    iqr_label=r"p25-p75 (ens.)",
+    whisker_label=r"p10-p90 (ens.)",
     outlier_label="outliers",
 ):
     """Legend entries explaining what the box, whiskers and dots mean.
