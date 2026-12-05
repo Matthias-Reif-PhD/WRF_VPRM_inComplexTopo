@@ -62,7 +62,7 @@ The paper uses calibration **V25_DT**. The parameter tables are `WRF_VPRM_post/v
 
 ## Changes in v0.5
 
-v0.5 accompanies the third revision of the GMD manuscript. It corrects two errors in the calibration and releases the corrected calibration V25_DT with the matching WRF-P code (channels 9–13). WPS is unchanged and re-released as v0.5 for consistent versioning.
+v0.5 accompanies the third revision of the GMD manuscript. It corrects three errors in the calibration (the weighting of the objective function, the parameters of the percentile calibrations and the hand-set class T_opt) and releases the corrected calibration V25_DT with the matching WRF-P code (channels 9–13). WPS is unchanged and re-released as v0.5 for consistent versioning.
 
 - **Objective function**: the residuals are weighted by the normalized inverse random uncertainty of NEE, as described in the paper. Before, they were multiplied by σ_t.
 - **Percentile calibrations p10–p90**: PAR0 and λ are re-fitted with T_opt fixed at each percentile. Before, they were the ranked percentiles of the central fit.
