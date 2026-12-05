@@ -80,8 +80,8 @@ def main():
     ap.add_argument("--max", type=int, default=0, help="test: process only the first N files")
     ap.add_argument("--method", default="nearest", choices=["nearest", "linear"],
                     help="mapping of the coarse fields; 'linear' as in extract_wrf_domains_mean_timeseries_ensemble.py")
-    ap.add_argument("--alps-params", default="vprm_params_topt_p50.csv",
-                    help="ALPS parameter table (default: published V24 central); e.g. vprm_params_V25.csv")
+    ap.add_argument("--alps-params", default="vprm_params_V25_DT.csv",
+                    help="ALPS parameter table (default: V25_DT, the paper; V24: vprm_params_topt_p50.csv)")
     ap.add_argument("--out-suffix", default="", help="appended to the output name, e.g. _V25")
     args = ap.parse_args()
     sim = args.type

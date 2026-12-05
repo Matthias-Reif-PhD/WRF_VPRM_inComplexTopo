@@ -70,8 +70,9 @@ CSVFOLDER = os.getenv("CSVFOLDER")
 EPS = 1e-7  # numerical safeguard (matches Fig10)
 WRF_GEE_TO_UMOL = 1.0 / 3600.0  # EBIO_* [mmol m-2 h-1 sign] -> umol m-2 s-1 (validation only)
 
-# Default location of the parameter table (next to this script)
-DEFAULT_PARAM_CSV = Path(__file__).resolve().parent / "vprm_params_recalc.csv"
+# Default parameter table (next to this script): the calibration selected by VPRM_CALIB
+# (V25_DT = the paper; vprm_params_recalc.csv is the earlier V24-era table)
+DEFAULT_PARAM_CSV = Path(__file__).resolve().parent / f"vprm_params_{os.getenv('VPRM_CALIB', 'V25_DT')}.csv"
 
 # Default destination for the recomputed gridded NetCDF files
 DEFAULT_OUT_ROOT = os.path.join(SCRATCH_PATH or "", "DATA", "VPRM_recalc")

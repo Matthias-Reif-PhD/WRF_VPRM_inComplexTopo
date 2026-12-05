@@ -1,21 +1,22 @@
 """
-build_param_csv_V25.py (round 3, REPORT_weighting_check.md)
-Central ALPS table of calibration V25 (tag diff_evo_V25 of VPRM_tools/main_tune_VPRM.py):
-NT partitioning, inverse_norm NNSE weight (Eq. A3), fixed seed, class T_opt = mean of the
-per-site means of topt_raw_persiteyear.csv (ENF 16.20, DBF 23.80, MF 19.60, GRA 18.75).
+build_param_csv_V25.py (round 3)
+Central ALPS table of a V25 calibration, by default V25_DT (tag diff_evo_V25_DT of
+VPRM_tools/main_tune_VPRM.py, the paper calibration): DT partitioning, inverse_norm NNSE
+weight (Eq. A3), fixed seed, class T_opt = mean of the per-site means of topt_raw_persiteyear.csv (ENF 16.20, DBF 23.80, MF 19.60, GRA 18.75).
 PAR0, lambda, alpha and beta are aggregated like T_opt: mean of the per-site means of
 each class, after the ALPS screening R2(NEE) > 0. SHB, SAV (WET) and t_min/t_max stay as
 in vprm_params_topt_p50.csv; CRO T_opt stays 22 (crop cut).
-Output (new files): vprm_params_V25.csv (tag V25 for recompute_vprm_fluxes.py) and
-diag_round3_V25_params.csv (V25 against the published ALPS table).
+Output (new files, never overwritten): vprm_params_<label>.csv (tag for
+recompute_vprm_fluxes.py) and diag_round3_<label>_params.csv (against the V24 ALPS table).
+python build_param_csv_V25.py diff_evo_V25 V25 builds the NT variant V25 (not adopted).
 """
 import glob, os, sys
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FLX = os.path.join(os.getenv("SCRATCH_PATH", "/scratch/c7071034"), "DATA/Fluxnet2015/Alps")
-# optional: python build_param_csv_V25.py <fit tag> <label>, e.g. diff_evo_V25_DT V25_DT
-FIT_TAG, LABEL = (sys.argv[1], sys.argv[2]) if len(sys.argv) == 3 else ("diff_evo_V25", "V25")
+# optional: python build_param_csv_V25.py <fit tag> <label>, e.g. diff_evo_V25 V25 (NT variant)
+FIT_TAG, LABEL = (sys.argv[1], sys.argv[2]) if len(sys.argv) == 3 else ("diff_evo_V25_DT", "V25_DT")
 OUT = os.path.join(HERE, f"vprm_params_{LABEL}.csv")
 OUT_CMP = os.path.join(HERE, f"diag_round3_{LABEL}_params.csv")
 for p in (OUT, OUT_CMP):

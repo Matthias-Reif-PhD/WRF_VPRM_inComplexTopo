@@ -1,26 +1,27 @@
 """
 build_member_param_csvs_V25.py (round 3)
 ======================================================================
-The five-member T_opt percentile ensemble of calibration V25, in the format of
+The five-member T_opt percentile ensemble of a V25 calibration (VPRM_CALIB, default
+V25_DT = the paper calibration), in the format of
 build_member_param_csvs.py (V24), for recompute_vprm_fluxes.py and the WRF-P
 online channels 9-13 (wrfp_blocks_V25.py).
 
-central = vprm_params_V25.csv (build_param_csv_V25.py; T_opt = mean of site means).
+central = vprm_params_<CALIB>.csv (build_param_csv_V25.py; T_opt = mean of site means).
 
 p10, p25, p75, p90 -- for ENF, DBF, MF and GRA:
   - T_opt fixed at that percentile of the per-site mean T_opt of the class
     (VPRM_tools/topt_percentiles.csv; built on the same per-site means as the
     V25 central value);
-  - PAR0 and lambda re-fitted per site-year with that T_opt by the V25 method
-    (NT partitioning, inverse_norm weight, seed 42; tags diff_evo_V25_pXX) and
-    aggregated as for V25: mean of the per-site means after R2(NEE) > 0;
+  - PAR0 and lambda re-fitted per site-year with that T_opt by the same method
+    (V25_DT: DT partitioning, inverse_norm weight, seed 42; tags diff_evo_V25_DT_pXX)
+    and aggregated as the central table: mean of the per-site means after R2(NEE) > 0;
   - alpha, beta (identical to the central fit: same data, same seed, the R_eco
     objective does not depend on T_opt -- checked below), t_min/t_max and the
-    SHB/SAV/CRO rows stay at the V25 central values.
+    SHB/SAV/CRO rows stay at the central values.
 
-Outputs (new files):
-  WRF_VPRM_post/vprm_params_V25_p{10,25,75,90}.csv   (tags V25_pXX)
-  VPRM_tools/param_percentiles_V25.csv  (PFT x {RAD0, lambd} x p10..p90, p50 = central)
+Outputs (new files, never overwritten):
+  WRF_VPRM_post/vprm_params_<CALIB>_p{10,25,75,90}.csv   (tags <CALIB>_pXX)
+  VPRM_tools/param_percentiles_<CALIB>.csv  (PFT x {RAD0, lambd} x p10..p90, p50 = central)
 ======================================================================
 """
 import glob, os

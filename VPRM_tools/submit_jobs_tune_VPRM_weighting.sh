@@ -24,6 +24,7 @@ set -a; source "$ENV_FILE"; set +a
 base_path="$SCRATCH_PATH"/DATA/Fluxnet2015/Alps/
 maxiter=42
 tune_env="$SCRATCH_PATH/conda_envs/pyrealm311"
+mkdir -p logs   # Slurm does not create the --output folder
 ids="jobids_${opt_method}.txt"
 [ -e "$ids" ] && { echo "ERROR: $ids exists" >&2; exit 1; }
 

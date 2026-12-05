@@ -4,10 +4,11 @@ Post-processing: turns `wrfout` NetCDF (and offline-recomputed VPRM fluxes) into
 timeseries/CSV intermediates, then into the paper's figures and tables. Conda env:
 `wrf_vprm` (`$CONDA_ENV_WRF_VPRM`, from `../VPRM_tools_post.yml`).
 
-Script names encode which figure/table each one produces, using the manuscript's
-**current** numbering (`Draft_CO2inRealTopo_REVISION_pre.tex`): main figures 1-11, main
-tables 1-2, Appendix F = additional tables, Appendix G = additional figures, Appendix H =
-seasonal decomposition.
+Script names encode which figure/table each one produced in the numbering of the first
+revision (main figures 1-11, main tables 1-2, Appendix F = additional tables, Appendix G =
+additional figures, Appendix H = seasonal decomposition); the published numbering differs.
+The step-by-step reproduction of the paper (calibration V25_DT, `VPRM_CALIB`) is in the
+root `README.md`.
 
 ## Pipeline order
 
@@ -16,11 +17,12 @@ seasonal decomposition.
    percentile member) read `wrfout` and write the CSV intermediates in `csv/`. Driven by
    the matching `job_extract_*.slurm`.
 2. **Recompute** (offline VPRM flux recalculation, no WRF re-run) — `recompute_vprm_fluxes.py`,
-   driven by `jobs/recompute_{p10rt,p25rt,p50,p75rt,p90rt}_{1,9,54}km[_cloudy].slurm` (one job
-   per percentile set per resolution, written by `submit_recompute_topt.sh`) and
-   `job_recompute_vprm_fluxes.slurm`; `build_member_param_csvs.py` (percentile sets: Topt at
-   pXX, PAR0/lambda re-fitted at that Topt) and `build_site_param_csv.py` build the
-   parameter-set CSVs it reads (`vprm_params_*.csv`).
+   driven by `job_V25DT_recompute.slurm` (central calibration) and
+   `job_V25DT_members_recompute.slurm` (p10, p25, p75, p90). `build_param_csv_V25.py`
+   (central: class values = mean of the per-site means), `build_member_param_csvs_V25.py`
+   (percentile sets: Topt at pXX, PAR0/lambda re-fitted at that Topt) and
+   `build_site_param_csv.py` build the parameter tables it reads (`vprm_params_V25_DT*.csv`,
+   `vprm_params_site_V25_DT.csv`); they never overwrite an existing table.
 3. **Figures & tables** — the `Fig*.py` scripts below, each writing into `plots/`.
 4. **Ship** — `ship_tables.py` copies the generated `.tex` tables into `plots/plots_final/`
    (what the manuscript actually `\input`s) and re-verifies them there.
@@ -48,22 +50,18 @@ panel used by both Fig. 3a and Fig. 3b.
 
 - `check_Y_sign_constancy.py`: verifies a manuscript claim (driver-contribution sign
   constancy through the year) from `Fig11`'s dumped per-timestep records.
-- `diagnose_itlav.py`: read-only plausibility diagnosis of the IT-Lav FLUXNET site;
-  supplementary/diagnostic, but its numeric findings are quoted in the manuscript's
-  IT-Lav discussion (Sect. `sec:FLUX`).
 - `swint_delta_res_single_hour.py`: single-hour swint_opt=1 counterfactual supporting the
-  Appendix G radiation-figure discussion.
-- `report_coarse_eval.py`: 9/54 km FLUXNET evaluation follow-up (`COARSE_EVAL_15e.md`).
+  radiation-figure discussion (Fig. B1).
 - `mk_bias_percentile_sensitivity.py`: **exploratory**, not part of the shipped figure/table
   set (its own docstring says so) — checks whether the Topt-percentile choice moves tower
   bias enough to matter.
-- `noFig_wrf_T2_correlations.py`: **not in the publication** (its own docstring says so) —
-  T2-vs-topography correlation exploration.
-
-## Not part of the published paper
-
-- `pmodel/`: P-model GPP/Reco implementation, excluded from the publication (would need
-  long-term simulations to validate; own README).
+- `vprm_class_area_fractions.py`: area fractions of the VPRM classes in the area of analysis.
+- `diag_round3_V25DT_missing_numbers.py`, `diag_round3_V25DT_extra_numbers.py`,
+  `diag_round3_dT_weighting.py`: the numbers quoted in the text (calibration V25_DT).
+- `wrfp_blocks_V25.py`, `check_sampleday_V25.py`: parameter blocks of the WRF-P online
+  channels 9–13 and the check of the online sample day against the offline recomputation.
+- `stage_zenodo_wrfout.py`, `zenodo_new_version.py`: staging and upload of the sample day
+  to the Zenodo data record (the token is read from the environment only).
 
 ## Data layout
 
@@ -72,10 +70,9 @@ panel used by both Fig. 3a and Fig. 3b.
   large multi-GB WRF-derived NetCDF fields live on the paper's Zenodo data release, not
   in this repo).
 - `plots/`: figure/table output; `plots/plots_final/` is what the manuscript `\input`s.
-- `jobs/`: per-member SLURM scripts for the offline recompute step.
 
 ## SLURM jobs
 
-Batch scripts (`job_*.slurm`, `jobs/*.slurm`) for HPC cluster execution of extraction,
-recompute and figure-generation tasks — real, adaptable job scripts (edit account/
-partition/module lines for your own cluster).
+Batch scripts (`job_*.slurm`) for HPC cluster execution of extraction, recompute and
+figure-generation tasks — real, adaptable job scripts (edit account/partition/module lines
+for your own cluster). Submit them from this folder; they write their logs to `logs_V25/`.

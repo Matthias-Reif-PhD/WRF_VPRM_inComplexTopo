@@ -517,7 +517,7 @@ df_topt_pts = build_topt_points(min_nee_temp_dict2)
 _perc_csv = ROOT / "VPRM_tools" / "topt_percentiles_V25.csv"
 perc = pd.read_csv(_perc_csv).set_index("PFT") if _perc_csv.exists() else None
 
-version = os.getenv("FIGAPPX_VERSION", "V25")  # xlsx suffix -> the DATA; override for the Topt-sensitivity members (e.g. V25_p10); V24 was V24_SW_05
+version = os.getenv("FIGAPPX_VERSION", "V25_DT")  # xlsx suffix -> the DATA (V25_DT = the paper calibration); override for the Topt-sensitivity members (e.g. V25_DT_p10); V24 was V24_SW_05
 iterations = "42"
 # Figure filenames carry the version of the data they were built from. They used
 # to be pinned to the legacy "V23" tag while the data was already V24_SW_05, which

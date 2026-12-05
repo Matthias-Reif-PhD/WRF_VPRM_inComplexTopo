@@ -18,7 +18,7 @@ set +a
 base_paths="$SCRATCH_PATH"/DATA/Fluxnet2015/Alps/
  
 maxiter=42
-opt_method="diff_evo_V25"  # method and version (V25 = main_tune_VPRM.py defaults: NT, inverse_norm weight, site-mean T_opt, seed 42; V24 tag was diff_evo_V24_SW_05)
+opt_method="diff_evo_V25_DT"  # method and version (V25_DT = the paper calibration = main_tune_VPRM.py defaults: DT, inverse_norm weight, site-mean T_opt, seed 42; the paper fits were submitted with submit_jobs_tune_VPRM_weighting.sh; V24 tag was diff_evo_V24_SW_05)
 VPRM_options=("old") # "migli" "new" "old"
 tune_env="$SCRATCH_PATH/conda_envs/pyrealm311"  # env with pyrealm 2.x (SubdailyPModel/AcclimationModel API) for tuning
 

@@ -169,9 +169,10 @@ def main():
           NOTE: V15-V24 multiplied each residual by sigma_t itself (effective weight
           sigma_t**2), so uncertain half-hours counted MORE -- the opposite of Eq. (A3).
           Removed in round 3; the V24 xlsx files are the only record of it.
-    V25 - round 3 (all defaults): NT partitioning, inverse_norm NNSE weight (Eq. A3),
-          class T_opt = mean of site means, seed 42 (tag diff_evo_V25; see
-          submit_jobs_tune_VPRM_weighting.sh and REPORT_weighting_check.md)
+    V25 - round 3: inverse_norm NNSE weight (Eq. A3), class T_opt = mean of site means,
+          seed 42 (see submit_jobs_tune_VPRM_weighting.sh). V25_DT (tag diff_evo_V25_DT,
+          the paper calibration and the CLI defaults) fits the daytime-partitioned targets;
+          the variant V25 (tag diff_evo_V25) used NT partitioning and was not adopted.
     """
 
     if len(sys.argv) > 1:  # to run all on cluster with 'submit_jobs_tune_VPRM.sh'
@@ -257,7 +258,7 @@ def main():
     else:  # to run locally for single cases
         base_path = f"{SCRATCH_PATH}/DATA/Fluxnet2015/Alps/"
         maxiter = 42  # (default=100 takes ages)
-        opt_method = "diff_evo_V25"  # version of diff evo
+        opt_method = "diff_evo_V25_DT"  # version of diff evo (V25_DT = paper calibration)
         CO2_parametrization = "old"  # "old","new", "migli"
         folder = "FLX_IT-MBo_FLUXNET2015_FULLSET_2003-2013_1-4"
         single_year = True  # True for local testing, default=False
@@ -265,7 +266,7 @@ def main():
         replot = os.getenv("VPRM_REPLOT", "0") not in ("0", "")
         weighting = "inverse_norm"
         topt_set = "sitemean"
-        partitioning = "NT"
+        partitioning = "DT"
         seed = 42
     # Since the sigma weight was removed no run can reproduce the published (V24) files,
     # so every run is treated as a variant: never overwrite an existing xlsx.
@@ -519,9 +520,9 @@ def main():
     XUT = "VUT"  # VUT or CUT method
     timestamp = "TIMESTAMP_START"
     t_air = "TA_F"  # Air temperature, consolidated from TA_F_MDS and TA_ERA
-    # partitioning of the fit targets: DT up to V24; NT from V25 (round 3), matching the
-    # manuscript (Sect. 2.2.1), De et al. (2025), the T_opt derivation (GPP_NT) and the
-    # FLUXNET evaluation (GPP_NT/RECO_NT); cf. branch revision2-NT-V25 (a6cf1e6, 9deef5b)
+    # partitioning of the fit targets: DT (V24 and the paper calibration V25_DT, the CLI
+    # default); NT only in the variant V25 (round 3), which fitted the tower NEE worse and
+    # was not adopted. T_opt itself is derived from GPP_NT (Fig3a/topt_raw_persiteyear.csv).
     gpp = (
         f"GPP_{partitioning}_" + XUT + "_USTAR50"
     )  # Gross Primary Production, from Daytime partitioning method, reference selected from GPP versions using model efficiency (MEF).
@@ -1106,8 +1107,9 @@ def main():
     print(f"[topt_set {topt_set}] ENF={T_opt['ENF']} DBF={T_opt['DBF']} "
           f"MF={T_opt['MF']} GRA={T_opt['GRA']}")
     # --- Topt sensitivity: if opt_method carries a percentile tag (_p10/_p25/_p50/_p75/_p90),
-    #     override the central T_opt for ENF/DBF/GRA from topt_percentiles.csv (others unchanged).
-    #     The p50 column of topt_percentiles.csv is the V24 central value.
+    #     override the central T_opt for ENF/DBF/MF/GRA from topt_percentiles.csv (others
+    #     unchanged). Its p10/p25/p75/p90 are the percentiles of the per-site means; its p50
+    #     column is the V24 central value (topt_percentiles_V25.csv carries the V25 mean).
     _topt_pct = next(
         (
             _p

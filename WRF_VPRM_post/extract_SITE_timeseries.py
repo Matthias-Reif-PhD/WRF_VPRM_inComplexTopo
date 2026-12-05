@@ -39,14 +39,15 @@ CSVFOLDER = os.getenv("CSVFOLDER")
 # Loaded from vprm_params_site.csv (built by build_site_param_csv.py after
 # main_tune_VPRM.py with diff_evo_V24_SITE).  Keyed by "{site}_SITE" to match
 # location["name"].  Each value is a dict: t_opt, par0, lambda, alpha, beta.
-# VPRM_SITE_PARAMS (env) selects another SITE table, e.g. vprm_params_site_V25.csv
-# for the V25 tags (round 3); default unchanged.
+# VPRM_SITE_PARAMS (env) selects the SITE table; the default follows VPRM_CALIB
+# (vprm_params_site_V25_DT.csv for the paper; vprm_params_site.csv is V24).
 def _load_site_params():
-    csv = Path(__file__).resolve().parent / os.getenv("VPRM_SITE_PARAMS", "vprm_params_site.csv")
+    csv = Path(__file__).resolve().parent / os.getenv(
+        "VPRM_SITE_PARAMS", f"vprm_params_site_{os.getenv('VPRM_CALIB', 'V25_DT')}.csv")
     print(f"SITE parameters from {csv.name}")
     if not csv.exists():
         raise FileNotFoundError(
-            f"vprm_params_site.csv not found at {csv}. "
+            f"{csv.name} not found at {csv}. "
             "Run build_site_param_csv.py after the SITE tuning jobs complete."
         )
     df = pd.read_csv(csv)
